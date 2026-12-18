@@ -1210,48 +1210,81 @@
     op.quad(p0c,p0b,p1b,p1c, col, mat); // +Z
     op.quad(p0a,p0d,p1d,p1a, col, mat); // -Z
   }
+  function addVerticalGuardX(x, y0, h, z0, z1) {
+    // Child-safe vertical-baluster window guardrail (no climbable horizontal bars, <= 8.0cm clear gap)
+    op.box(x - 0.022, y0, z0, x + 0.022, y0 + 0.10, z1, C_WALL, 1);              // 10cm bottom curb
+    op.box(x - 0.016, y0 + 0.10, z0, x + 0.016, y0 + 0.13, z1, C_BRONZE, 5);     // bottom rail bar
+    op.box(x - 0.016, y0, z0, x + 0.016, y0 + h - 0.025, z0 + 0.032, C_BRONZE, 5); // start post
+    op.box(x - 0.016, y0, z1 - 0.032, x + 0.016, y0 + h - 0.025, z1, C_BRONZE, 5); // end post
+    const bw = 0.018, span = (z1 - 0.032) - (z0 + 0.032);
+    const n = Math.max(2, Math.ceil((span + bw) / 0.098));
+    const step = (span - (n - 1) * bw) / n;
+    for (let k = 0; k < n - 1; k++) {
+      const bz = z0 + 0.032 + step * (k + 1) + bw * k;
+      op.box(x - 0.009, y0 + 0.13, bz, x + 0.009, y0 + h - 0.045, bz + bw, C_BRONZE, 5);
+    }
+    op.box(x - 0.016, y0 + h - 0.045, z0, x + 0.016, y0 + h - 0.025, z1, C_BRONZE, 5); // top sub-rail
+    op.box(x - 0.022, y0 + h - 0.025, z0 - 0.005, x + 0.022, y0 + h + 0.015, z1 + 0.005, C_BRASS, 17); // brass top rail
+  }
+  function addSpineSlats(yBot, yTop) {
+    // Solid anchor newel posts at X=1.20..1.26 & X=3.57..3.64 + 20 vertical walnut slats (7.8cm clear gap <= 11cm!)
+    for (const [px0, px1] of [[1.20, 1.26], [3.57, 3.64]]) {
+      op.box(px0, yBot, 3.762, px1, yTop, 3.838, C_WALNUT, 4);
+      op.box(px0 - 0.004, yBot, 3.758, px1 + 0.004, yBot + 0.03, 3.842, C_BRONZE, 5);
+    }
+    const n = 20, sw = 0.034, gap = (3.57 - 1.26 - n * sw) / (n + 1); // 0.0776m = 7.8cm
+    for (let s = 0; s < n; s++) {
+      const sx = 1.26 + gap * (s + 1) + sw * s;
+      op.box(sx, yBot, 3.776, sx + sw, yTop, 3.824, C_WALNUT, 4);
+    }
+  }
   function buildUStair(y0, y1) {
     const h = y1 - y0, yMid = y0 + h * 0.5;
     const steps = 9, landX = 1.22, run = (3.62 - landX) / steps, rise = (h * 0.5) / steps;
-    // Mid-landing: crisp white slab + honey-oak deck + brass nosing
-    op.box(0.22, yMid - 0.16, 2.82, landX, yMid - 0.036, 4.78, C_CEIL, 1);
-    op.box(0.22, yMid - 0.036, 2.82, landX + 0.018, yMid, 4.78, C_WOOD, 8);
+    // Mid-landing: crisp white slab + honey-oak deck + brass nosing (Z>=2.828 clear of Z=2.805 glass partition)
+    op.box(0.22, yMid - 0.16, 2.828, landX, yMid - 0.036, 4.78, C_CEIL, 1);
+    op.box(0.22, yMid - 0.036, 2.828, landX + 0.018, yMid, 4.78, C_WOOD, 8);
     op.box(landX - 0.01, yMid - 0.044, 2.84, landX + 0.016, yMid - 0.034, 4.76, C_LED, 10);
-    // Warm mid-landing wall sconce & rear window safety rail (SW glass)
+    // Warm mid-landing wall sconce & 1.05m child-safe vertical-baluster guard across rear SW glass
     op.box(0.22, yMid + 1.65, 3.74, 0.27, yMid + 2.02, 3.86, C_LED, 10);
-    op.box(0.22, yMid + 1.00, 2.84, 0.26, yMid + 1.04, 4.76, C_BRASS, 17);
+    addVerticalGuardX(0.24, yMid, 1.05, 2.86, 4.76);
+    // Mid-landing corridor-edge 15cm curb (inside the full-height Z=2.805 glass wall)
+    op.box(0.26, yMid, 2.828, landX, yMid + 0.15, 2.875, C_WALL, 1);
     for (let i = 0; i < steps; i++) {
       // Flight 1 (right, Z=3.84..4.78): white riser + overhanging oak tread + warm LED nose strip
       const x1a = 3.62 - (i + 1) * run, x1b = 3.62 - i * run;
       const y1a = y0 + i * rise, y1b = y0 + (i + 1) * rise;
-      op.box(x1a, y1a - 0.08, 3.84, x1b, y1b - 0.038, 4.78, C_WALL, 1);
+      op.box(x1a, y1a - 0.005, 3.84, x1b, y1b - 0.038, 4.78, C_WALL, 1);
       op.box(x1a, y1b - 0.038, 3.83, x1b + 0.022, y1b, 4.78, C_WOOD, 4);
       op.box(x1b + 0.002, y1b - 0.048, 3.90, x1b + 0.018, y1b - 0.038, 4.72, C_LED, 10);
-      // Flight 2 (left, Z=2.82..3.76): white riser + overhanging oak tread + warm LED nose strip
+      // Flight 2 (left, Z=2.828..3.76): white riser + overhanging oak tread + warm LED nose strip
       const x2a = landX + i * run, x2b = landX + (i + 1) * run;
       const y2a = yMid + i * rise, y2b = yMid + (i + 1) * rise;
-      op.box(x2a, y2a - 0.08, 2.82, x2b, y2b - 0.038, 3.76, C_WALL, 1);
-      op.box(x2a - 0.022, y2b - 0.038, 2.82, x2b, y2b, 3.77, C_WOOD, 4);
+      op.box(x2a, y2a - 0.005, 2.828, x2b, y2b - 0.038, 3.76, C_WALL, 1);
+      op.box(x2a - 0.022, y2b - 0.038, 2.828, x2b, y2b, 3.77, C_WOOD, 4);
       op.box(x2a - 0.018, y2b - 0.048, 2.88, x2a - 0.002, y2b - 0.038, 3.70, C_LED, 10);
     }
     // Smooth sloped white gypsum soffit covers underneath both flights (no raw step teeth!)
-    op.quad([3.62, y0 - 0.14, 3.84], [3.62, y0 - 0.14, 4.78], [landX, yMid - 0.16, 4.78], [landX, yMid - 0.16, 3.84], C_CEIL, 1);
-    op.quad([3.62, y1 - 0.14, 2.82], [3.62, y1 - 0.14, 3.76], [landX, yMid - 0.16, 3.76], [landX, yMid - 0.16, 2.82], C_CEIL, 1);
-    // Clean sloped white stringer fascia covering Flight 2 side toward corridor (Z=2.815)
-    op.quad([landX, yMid - 0.16, 2.815], [3.62, y1 - 0.14, 2.815], [3.62, y1 + 0.02, 2.815], [landX, yMid + 0.02, 2.815], C_WALL, 1);
-    // Light-filtering vertical walnut timber slat screen in center spine (replaces heavy solid dark sheet!)
-    for (let s = 0; s < 11; s++) {
-      const sx = landX + 0.06 + s * 0.228;
-      op.box(sx, y0, 3.775, sx + 0.045, y1 + 0.04, 3.825, C_WALNUT, 4);
+    op.quad([3.62, y0 - 0.21, 3.84], [3.62, y0 - 0.21, 4.78], [landX, yMid - 0.22, 4.78], [landX, yMid - 0.22, 3.84], C_CEIL, 1);
+    op.quad([3.62, y1 - 0.21, 2.828], [3.62, y1 - 0.21, 3.76], [landX, yMid - 0.22, 3.76], [landX, yMid - 0.22, 2.828], C_CEIL, 1);
+    // Clean sloped white stringer fascia boards (outer Flight 2 facing -Z + both inner spine faces)
+    op.quad([3.62, y1 - 0.21, 2.826], [landX, yMid - 0.22, 2.826], [landX, yMid + 0.02, 2.826], [3.62, y1 + 0.02, 2.826], C_WALL, 1, [0, 0, -1]);
+    op.quad([3.62, y0 - 0.21, 3.828], [landX, yMid - 0.22, 3.828], [landX, yMid + 0.02, 3.828], [3.62, y0 + 0.02, 3.828], C_WALL, 1, [0, 0, -1]);
+    op.quad([landX, yMid - 0.22, 3.772], [3.62, y1 - 0.21, 3.772], [3.62, y1 + 0.02, 3.772], [landX, yMid + 0.02, 3.772], C_WALL, 1, [0, 0, 1]);
+    // Child-safe dense vertical walnut timber slat screen + anchor newel posts in center spine
+    addSpineSlats(y0, y1 + 0.02);
+    // Continuous champagne-brass handrails (both sides of Flight 1, mid-landing & Flight 2 for elderly/child safety)
+    addRailX(3.60, y0 + 0.88, 3.86, landX + 0.02, yMid + 0.88, 0.022, C_BRASS, 17); // F1 center
+    addRailX(3.60, y0 + 0.88, 4.74, landX, yMid + 0.88, 0.022, C_BRASS, 17);        // F1 outer wall
+    addRailX(0.26, yMid + 0.88, 4.74, landX, yMid + 0.88, 0.022, C_BRASS, 17);      // mid-landing outer wall return
+    addRailX(landX + 0.02, yMid + 0.88, 3.74, 3.60, y1 + 0.88, 0.022, C_BRASS, 17); // F2 center
+    addRailX(0.26, yMid + 0.90, 2.862, landX, yMid + 0.90, 0.022, C_BRASS, 17);     // mid-landing corridor-side rail
+    addRailX(landX, yMid + 0.90, 2.862, 3.60, y1 + 0.90, 0.022, C_BRASS, 17);       // F2 corridor-side rail
+    for (const bx of [0.45, 0.85, landX]) op.box(bx - 0.012, yMid + 0.886, 2.825, bx + 0.012, yMid + 0.914, 2.848, C_BRONZE, 5);
+    for (const t of [0.33, 0.66, 0.95]) {
+      const bx = landX + (3.60 - landX) * t, by = yMid + (y1 - yMid) * t + 0.90;
+      op.box(bx - 0.012, by - 0.014, 2.825, bx + 0.012, by + 0.014, 2.848, C_BRONZE, 5);
     }
-    // Continuous champagne-brass handrails (both sides of Flight 1 for elderly safety + Flight 2)
-    addRailX(3.62, y0 + 0.88, 3.86, landX, yMid + 0.88, 0.022, C_BRASS, 17); // F1 center
-    addRailX(3.62, y0 + 0.88, 4.74, landX, yMid + 0.88, 0.022, C_BRASS, 17); // F1 outer wall
-    addRailX(landX, yMid + 0.88, 3.74, 3.62, y1 + 0.88, 0.022, C_BRASS, 17); // F2 center
-    addRailX(landX, yMid + 0.90, 2.83, 3.62, y1 + 0.90, 0.024, C_BRASS, 17); // F2 corridor glass top
-    // Sloped tempered glass balustrade along Flight 2 corridor edge (Z=2.83)
-    gls.quad([landX, yMid + 0.02, 2.83], [3.62, y1 + 0.02, 2.83], [3.62, y1 + 0.88, 2.83], [landX, yMid + 0.88, 2.83], C_GLASS_R, 9);
-    gls.quad([3.62, y1 + 0.02, 2.83], [landX, yMid + 0.02, 2.83], [landX, yMid + 0.88, 2.83], [3.62, y1 + 0.88, 2.83], C_GLASS_R, 9);
   }
 
   for (let i = 0; i < LEVELS.length; i++) {
@@ -1265,15 +1298,15 @@
     op.box(3.64, lv.y + 1.02, 1.56, 3.66, lv.y + 1.24, 1.66, C_STEEL, 5);
     op.box(3.66, lv.y + 1.11, 1.59, 3.67, lv.y + 1.16, 1.63, C_LED, 10);
 
-    // Rear SW horizontal bands & glass
-    op.box(0, lv.y - thick, 0.55, 0.22, lv.y + 0.06, 4.60, C_BRONZE, 5);
+    // Rear SW horizontal bands & glass (X<=0.214 avoids z-fighting with X=0.22 solid piers)
+    op.box(0, lv.y - thick, 0.55, 0.214, lv.y + 0.06, 4.60, C_BRONZE, 5);
     if (lv.id === 'T1') {
       // Interactive red EI60 exit door is rendered in rebuildDynamic()
       op.box(0, 2.24, 1.87, 0.22, 3.3, 2.82, C_EXT, 1);
     } else {
       gls.glassX(0.11, lv.y + 0.15, 1.87, lv.y + lv.h - 0.15, 2.82, C_GLASS);
-      // Safety guardrail bar + rescue casement frame at rear SW corridor glass (no fall hazard!)
-      op.box(0.20, lv.y + 1.04, 1.87, 0.25, lv.y + 1.08, 2.82, C_BRASS, 17);
+      // 1.05m child-safe vertical-baluster guardrail (clear of SW roller blind at X=0.17) + rescue transom
+      addVerticalGuardX(0.24, lv.y, 1.05, 1.89, 2.78);
       op.box(0.14, lv.y + 2.02, 1.87, 0.18, lv.y + 2.06, 2.82, C_BRONZE, 5);
     }
     // Illuminated lobby EXIT sign pointing to fire stair/exit + fire extinguisher cabinet
@@ -1306,14 +1339,59 @@
         op.box(1.12, lv.y + sy + 0.04, 0.32, 1.62, lv.y + sy + 0.30, 0.66, C_LINEN, 13);
       }
     }
-    // Tum stair railing blocking Flight 1 drop (with brass top rail!)
-    if (lv.id === 'TUM') {
-      gls.glassX(3.62, lv.y, 3.80, lv.y + 1.02, 4.78, C_GLASS_R);
-      op.box(3.59, lv.y + 1.01, 3.78, 3.65, lv.y + 1.06, 4.78, C_BRASS, 17);
-    }
-    // T1 built-in fluted-walnut under-stair storage cabinet (replaces blank white wall!)
+    // Full-height stairwell-to-corridor partition along Z=2.805 (eliminates open corridor & mid-landing drops!)
+    const partTop = (i < LEVELS.length - 1)
+      ? LEVELS[i + 1].y - (LEVELS[i + 1].id === 'T2' ? 0.14 : 0.12)
+      : ROOF_Y - 0.16;
     if (lv.id === 'T1') {
-      op.box(3.52, 0, 2.82, 3.62, 2.22, 3.78, C_WALL, 1);
+      // Solid white plastered enclosure under T1 mid-landing & Flight 2 + framed glass triangle above
+      op.box(0.22, 0, 2.785, 1.22, 1.66, 2.828, C_WALL, 1);
+      op.quad([3.62, 0, 2.785], [1.22, 0, 2.785], [1.22, 1.66, 2.785], [3.43, partTop, 2.785], C_WALL, 1, [0, 0, -1]);
+      op.tri([3.62, 0, 2.785], [3.43, partTop, 2.785], [3.62, partTop, 2.785], C_WALL, 1, [0, 0, -1]);
+      op.quad([1.22, 0, 2.828], [3.62, 0, 2.828], [3.43, partTop, 2.828], [1.22, 1.66, 2.828], C_WALL, 1, [0, 0, 1]);
+      op.tri([3.62, 0, 2.828], [3.62, partTop, 2.828], [3.43, partTop, 2.828], C_WALL, 1, [0, 0, 1]);
+      op.box(0.22, 0, 2.775, 3.62, 0.12, 2.788, C_CEIL, 1); // crisp corridor plinth
+      // Bronze frame & clear tempered glass above T1 under-stair wall
+      op.box(0.22, 1.65, 2.782, 1.22, 1.69, 2.825, C_BRONZE, 5);
+      addRailX(1.22, 1.67, 2.804, 3.43, partTop - 0.02, 0.020, C_BRONZE, 5);
+      op.box(0.22, partTop - 0.04, 2.782, 3.62, partTop, 2.825, C_BRONZE, 5);
+      op.box(0.22, 1.66, 2.782, 0.262, partTop, 2.825, C_BRONZE, 5);
+      op.box(1.198, 1.66, 2.782, 1.242, partTop, 2.825, C_BRONZE, 5);
+      op.box(1.998, 2.21, 2.782, 2.042, partTop, 2.825, C_BRONZE, 5);
+      op.box(2.798, 2.76, 2.782, 2.842, partTop, 2.825, C_BRONZE, 5);
+      op.box(3.578, 0, 2.782, 3.622, partTop, 2.825, C_BRONZE, 5);
+      gls.glassZ(2.805, 0.24, 1.68, 1.22, partTop - 0.04, C_GLASS_R);
+      gls.tri([1.22, 1.68, 2.805], [3.39, partTop - 0.04, 2.805], [1.22, partTop - 0.04, 2.805], C_GLASS_R, 9, [0, 0, 1]);
+      gls.tri([3.39, partTop - 0.04, 2.805], [1.22, 1.68, 2.805], [1.22, partTop - 0.04, 2.805], C_GLASS_R, 9, [0, 0, -1]);
+    } else {
+      // Lửng..Tum: 15cm white curb + full-height bronze-framed tempered laminated glass wall
+      op.box(0.22, lv.y, 2.780, 3.62, lv.y + 0.15, 2.825, C_WALL, 1);
+      op.box(0.22, lv.y + 0.15, 2.782, 3.62, lv.y + 0.185, 2.825, C_BRONZE, 5);
+      op.box(0.22, partTop - 0.04, 2.782, 3.62, partTop, 2.825, C_BRONZE, 5);
+      for (const mx of [0.24, 1.22, 2.02, 2.82, 3.60]) op.box(mx - 0.022, lv.y, 2.782, mx + 0.022, partTop, 2.825, C_BRONZE, 5);
+      for (const ty of [lv.y + 1.05, lv.y + 2.15]) op.box(0.22, ty - 0.018, 2.782, 3.62, ty + 0.018, 2.825, C_BRONZE, 5);
+      gls.glassZ(2.805, 0.24, lv.y + 0.18, 3.60, partTop - 0.04, C_GLASS_R);
+      // Slim brass nosing strip highlighting the descending Flight 2 top step edge from lobby
+      op.box(3.595, lv.y + 0.001, 2.835, 3.635, lv.y + 0.011, 3.760, C_BRASS, 17);
+    }
+    // Continuous corridor-side champagne-brass handrail (elderly support)
+    const hrY = lv.id === 'T1' ? 0.96 : lv.y + 1.01;
+    op.box(0.26, hrY - 0.018, 2.745, 3.58, hrY + 0.018, 2.778, C_BRASS, 17);
+    for (const bx of [0.34, 1.22, 2.02, 2.82, 3.50]) op.box(bx - 0.012, hrY - 0.014, 2.775, bx + 0.012, hrY + 0.014, 2.790, C_BRONZE, 5);
+
+    // Tum stairwell guard: 1.10m bronze-framed glass balustrade blocking Flight 1 drop + full-height spine slats
+    if (lv.id === 'TUM') {
+      op.box(3.59, lv.y, 3.80, 3.65, lv.y + 0.15, 4.78, C_WALL, 1);
+      op.box(3.595, lv.y + 0.15, 3.80, 3.645, lv.y + 0.185, 4.78, C_BRONZE, 5);
+      op.box(3.595, lv.y + 1.035, 3.80, 3.645, lv.y + 1.065, 4.78, C_BRONZE, 5);
+      for (const pz of [3.82, 4.30, 4.755]) op.box(3.59, lv.y, pz - 0.025, 3.65, lv.y + 1.065, pz + 0.025, C_BRONZE, 5);
+      gls.glassX(3.62, lv.y + 0.18, 3.82, lv.y + 1.04, 4.76, C_GLASS_R);
+      op.box(3.58, lv.y + 1.065, 3.78, 3.66, lv.y + 1.105, 4.78, C_BRASS, 17);
+      addSpineSlats(lv.y, partTop);
+    }
+    // T1 built-in fluted-walnut under-stair storage cabinet (enclosed cleanly up to Flight 2 soffit!)
+    if (lv.id === 'T1') {
+      op.box(3.52, 0, 2.83, 3.62, 3.09, 3.78, C_WALL, 1);
       op.box(3.61, 0.08, 2.88, 3.65, 2.12, 3.72, C_WALNUT, 15);
       op.box(3.65, 0.92, 3.24, 3.67, 1.48, 3.27, C_BRASS, 17); // left pull
       op.box(3.65, 0.92, 3.33, 3.67, 1.48, 3.36, C_BRASS, 17); // right pull
@@ -1382,7 +1460,8 @@
         gls.glassX(11.52, lv.y+0.05, 0.24, yt, 1.60, C_GLASS_C);
       }
       if (lv.id === 'T4' || lv.id === 'T6') {
-        gls.glassZ(1.62, 8.74, lv.y, 11.50, lv.y+1.05, C_GLASS_R);
+        op.box(8.72, lv.y, 1.59, 11.52, lv.y+0.06, 1.65, C_BRONZE, 5);
+        gls.glassZ(1.62, 8.74, lv.y+0.06, 11.50, lv.y+1.05, C_GLASS_R);
         op.box(8.72, lv.y+1.04, 1.59, 11.52, lv.y+1.08, 1.65, C_BRASS, 17);
       } else {
         // T3 Mom's Bath & T5 WC2: frosted privacy glass above 1.05m sill + clear top transom
