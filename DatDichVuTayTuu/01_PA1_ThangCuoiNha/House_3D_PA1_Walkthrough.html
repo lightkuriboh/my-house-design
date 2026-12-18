@@ -104,8 +104,16 @@
     position: fixed; bottom: 168px; left: 50%; transform: translateX(-50%); z-index: 22;
     padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
     display: inline-flex; align-items: center; gap: 8px; pointer-events: auto;
-    border-color: var(--primary); cursor: pointer;
+    border-color: var(--primary); cursor: pointer; transition: bottom 0.18s ease;
   }
+  body.controls-hidden #interactPrompt, body.hud-hidden #interactPrompt { bottom: 32px; }
+  #toast {
+    position: fixed; bottom: 214px; left: 50%; transform: translateX(-50%); z-index: 26;
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    pointer-events: none; border-color: var(--primary); opacity: 0; transition: opacity 0.2s ease, bottom 0.18s ease;
+  }
+  #toast.show { opacity: 1; }
+  body.controls-hidden #toast, body.hud-hidden #toast { bottom: 78px; }
   #interactPrompt kbd {
     background: var(--primary); color: var(--primary-foreground);
     padding: 1px 6px; border-radius: 5px; font-size: 11.5px; font-family: inherit;
@@ -143,7 +151,7 @@
   input[type="range"] { accent-color: var(--primary); }
 
   .card-controls { max-width: 940px; }
-  .card-map { width: 292px; }
+  .card-map { width: 292px; margin-left: auto; }
   .map-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 5px; flex-wrap: wrap; }
   .map-floors { display: flex; gap: 2px; flex-wrap: wrap; }
   .mf-btn { padding: 1px 5px; font-size: 10.5px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted-foreground); }
@@ -154,6 +162,12 @@
   #btnShowHud {
     position: fixed; top: 10px; right: 10px; z-index: 25;
     padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    border-color: var(--primary); pointer-events: auto;
+  }
+  #btnShowControls {
+    position: fixed; bottom: 12px; left: 12px; z-index: 25;
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    border-color: var(--primary); pointer-events: auto;
   }
   @media (max-width: 780px) {
     .card-map { display: none; }
@@ -174,10 +188,11 @@
   </div>
 </div>
 
-<!-- Contextual elevator call button -->
+<!-- Contextual interaction prompt (elevator, doors, curtains) & status toast -->
 <button id="interactPrompt" class="hud-blur hidden" type="button">
-  <kbd>E</kbd><span id="interactText">Gọi thang máy</span>
+  <kbd id="interactKey">E</kbd><span id="interactText">Gọi thang máy</span>
 </button>
+<div id="toast" class="hud-blur" role="status" aria-live="polite"></div>
 
 <!-- In-cabin elevator keypad -->
 <div id="elevPanel" class="hud-blur hidden">
@@ -210,7 +225,8 @@
         </div>
         <button id="btnFpsLook" class="btn-outline" type="button" title="Khóa chuột FPS (M hoặc chuột phải)">🎯 Khóa chuột (M)</button>
         <button id="btnFly" class="btn-outline" type="button" title="Chuyển giữa Đi bộ (chặn tường + thang bộ) và Bay xuyên tường (V)">🚶 Chặn tường (V)</button>
-        <button id="btnHideHud" class="btn-outline" type="button" title="Ẩn/hiện bảng điều khiển (H)">Ẩn (H)</button>
+        <button id="btnToggleControls" class="btn-outline" type="button" title="Ẩn/hiện bảng nút điều khiển (U)">🎛 Ẩn nút (U)</button>
+        <button id="btnHideHud" class="btn-outline" type="button" title="Ẩn/hiện toàn bộ giao diện (H)">Ẩn hết (H)</button>
       </div>
     </div>
 
@@ -221,16 +237,18 @@
     <div class="status-row">
       <div id="fpsBanner" class="hud-blur status-pill status-pill-active hidden">
         <span class="pulse-dot"></span>
-        <span><strong>FPS đang khóa chuột</strong> • WASD đi bộ • Space nhảy • E gọi thang máy • M / Chuột phải / Esc thoát</span>
+        <span><strong>FPS đang khóa chuột</strong> • WASD đi bộ • Space nhảy • <strong>E</strong> thang máy/cửa • <strong>R</strong> mở/đóng rèm • <strong>U</strong> ẩn nút • M / Esc thoát</span>
       </div>
       <div id="walkHint" class="hud-blur status-pill xs">
-        <span class="primary-txt">Đi bộ:</span><span>WASD / Mũi tên • Shift chạy • Space nhảy • Lên thẳng thang bộ</span>
+        <span class="primary-txt">Đi bộ:</span><span>WASD • Shift chạy • Space nhảy</span>
         <span class="muted">•</span>
-        <span class="primary-txt">Thang máy / Cửa PCCC:</span><span>Bấm <strong>E</strong> (cabin: <strong>1–8</strong>)</span>
+        <span class="primary-txt">Thang máy / Cửa:</span><span>Bấm <strong>E</strong> (cabin <strong>1–8</strong>)</span>
         <span class="muted">•</span>
-        <span class="primary-txt">Rèm:</span><span><strong>R</strong></span>
+        <span class="primary-txt">Rèm cửa:</span><span>Bấm <strong>R</strong> (Mở → Voan → Kín)</span>
         <span class="muted">•</span>
         <span class="primary-txt">Bay:</span><span><strong>V</strong></span>
+        <span class="muted">•</span>
+        <span class="primary-txt">Ẩn nút:</span><span><strong>U</strong> / <strong>H</strong></span>
       </div>
     </div>
   </div>
@@ -326,7 +344,8 @@
   </div>
 </div>
 
-<button id="btnShowHud" class="hidden hud-blur" type="button">Hiện điều khiển (H)</button>
+<button id="btnShowControls" class="hidden hud-blur" type="button">🎛 Hiện nút điều khiển (U)</button>
+<button id="btnShowHud" class="hidden hud-blur" type="button">👁 Hiện HUD (H)</button>
 
 <script>
 (() => {
@@ -1318,14 +1337,6 @@
       const pz0 = leftPlanter ? 0.18 : 3.45, pz1 = leftPlanter ? 1.55 : 4.82;
       op.box(16.36, lv.y, pz0, 16.92, lv.y + 0.42, pz1, C_STONE, 6);
       addShrubRow(16.40, pz0 + 0.06, 16.88, pz1 - 0.06, lv.y + 0.42, 0.48);
-      // Vertical slim bronze architectural accent fins on T3 & T5 (alternating sides, semi-open for max light!)
-      if (lv.id === 'T3' || lv.id === 'T5') {
-        const fzStart = lv.id === 'T3' ? 0.26 : 3.92;
-        for (let k = 0; k < 5; k++) {
-          const fz = fzStart + k * 0.18;
-          op.box(16.72, lv.y + 0.42, fz, 16.92, lv.y + lv.h - 0.24, fz + 0.035, C_BRONZE, 5);
-        }
-      }
     }
     if (lv.id === 'TUM') {
       op.box(15.96, lv.y - 0.24, 0, 16.16, lv.y + 0.02, 5.0, C_EXT, 1);
@@ -1345,11 +1356,16 @@
       const yt = lv.y + lv.h - 0.14;
       for (const mz of [0.24, 1.36, 2.50, 3.64, 4.76]) op.box(15.88, lv.y, mz-0.03, 15.98, yt, mz+0.03, C_BRONZE, 5);
       op.box(15.88, yt-0.05, 0.24, 15.98, yt, 4.76, C_BRONZE, 5);
+      op.box(15.86, lv.y, 0.24, 15.99, lv.y+0.032, 4.76, C_BRONZE, 5); // crisp bottom sliding-door threshold
       gls.glassX(15.93, lv.y+0.04, 0.24, yt-0.05, 1.36, C_GLASS);
       gls.glassX(15.93, lv.y+0.04, 3.64, yt-0.05, 4.76, C_GLASS);
-      // Recessed ceiling curtain pelmet (hộp rèm âm trần) + subtle warm cove LED
-      op.box(15.54, yt - 0.11, 0.22, 15.88, yt + 0.01, 4.78, C_CEIL, 1);
-      op.box(15.56, yt - 0.12, 0.28, 15.60, yt - 0.10, 4.72, C_LED, 10);
+      // Recessed interior ceiling curtain pelmet (hộp rèm âm trần) + visible double bronze track strictly INSIDE glass!
+      op.box(15.44, yt - 0.11, 0.22, 15.86, yt + 0.01, 4.78, C_CEIL, 1);
+      op.box(15.46, yt - 0.12, 0.28, 15.50, yt - 0.10, 4.72, C_LED, 10);
+      if (lv.id !== 'T2') {
+        op.box(15.55, yt - 0.12, 0.24, 15.57, yt - 0.10, 4.76, C_BRONZE, 5); // inner drape track
+        op.box(15.69, yt - 0.12, 0.24, 15.71, yt - 0.10, 4.76, C_BRONZE, 5); // sheer voile track
+      }
     }
 
     // Atrium interior glass walls/railings T3..T6 (frosted lower pane on bathroom-facing T5 WC1 & T3/T5 WCs!)
@@ -1446,9 +1462,9 @@
   for (const mz of [0.24, 1.38, 2.50, 3.62]) op.box(4.88, 5.9, mz-0.025, 4.95, 8.88, mz+0.025, C_BRONZE, 5);
   op.box(4.88, 8.83, 0.22, 4.95, 8.88, 3.64, C_BRONZE, 5);
   op.box(4.86, 8.10, 3.64, 4.96, 8.88, 4.78, C_WALL, 1); // header above T2 EI60 back door
-  op.box(5.05, 5.9, 0.24, 6.75, 6.76, 0.88, C_WHITE, 11);
-  op.box(5.05, 6.76, 0.24, 6.75, 6.80, 0.88, C_MARBLE, 16);
-  op.box(5.05, 7.45, 0.24, 6.75, 8.20, 0.60, C_WOOD, 4); // upper pantry cabinet
+  op.box(5.10, 5.9, 0.24, 6.78, 6.76, 0.88, C_WHITE, 11);
+  op.box(5.10, 6.76, 0.24, 6.78, 6.80, 0.88, C_MARBLE, 16);
+  op.box(5.10, 7.45, 0.24, 6.78, 8.20, 0.60, C_WOOD, 4); // upper pantry cabinet
   op.box(6.15, 6.80, 0.38, 6.55, 7.12, 0.72, C_DARK, 5); // coffee machine
   for (const [rz, cz, dz] of [[1.10, 1.98, -1], [2.95, 2.60, 1]]) {
     for (let c = 0; c < 6; c++) {
@@ -1461,8 +1477,8 @@
     op.cyl(8.6, rz+0.30, 8.22, 8.88, 0.008, C_BRONZE, 5, 6);
     op.cyl(13.7, rz+0.30, 8.22, 8.88, 0.008, C_BRONZE, 5, 6);
   }
-  addPotPlant(15.2, 5.9, 0.65, 1.5, 0.24);
-  addPotPlant(15.2, 5.9, 4.35, 1.4, 0.22);
+  addPotPlant(15.02, 5.9, 0.72, 1.5, 0.24);
+  addPotPlant(15.02, 5.9, 4.28, 1.4, 0.22);
   addLight(10.8, 8.1, 2.4, 8.5, 5.9, 9.0, false);
 
   // T3: Mom's Bedroom + Mom's Bath + Main Study + Atrium Tree (full solid wall sealing lobby X=4.92!)
@@ -1486,7 +1502,7 @@
   addPendant(5.26, 2.58, 11.95, 10.35, 0.11);
   op.box(6.65, 9.0, 3.12, 8.50, 11.6, 3.70, C_WOOD, 4); // wardrobe
   addArt(6.20, 10.55, 0.23, 7.20, 11.40, 0.27, C_TERRA);
-  addPotPlant(8.25, 9.0, 0.55, 1.2, 0.20);
+  addPotPlant(8.08, 9.0, 0.62, 1.2, 0.20);
   // Mom's bathroom (low-step tub 1.60x0.75 + grab bar + shower riser + fold-down seat + vanity + toilet)
   addBathtub(8.85, 9.0, 1.72, 10.45, 2.47, 0.42, true);
   gls.glassX(10.55, 9.0, 1.66, 11.15, 2.68, C_GLASS_C);
@@ -1588,11 +1604,11 @@
     op.cyl(14.46, 1.72, y+ht+0.008, y+0.84, 0.038, C_TERRA, 11, 10); // coffee mug
   }
   addOfficeChair(13.72, 9.0, 1.28, 1, 0);
-  // Secondary anti-glare desk along right wall Z=3.98..4.70 (leaves 1.18m wide open walkway Z=2.46..3.64 to balcony!)
-  addDesk(14.12, 9.0, 3.98, 15.62, 4.70, 1, '-Z');
-  op.box(14.28, 9.74, 4.18, 14.60, 9.84, 4.44, C_STEEL, 5); // laptop on aluminum riser
-  op.box(14.28, 9.84, 4.42, 14.60, 10.04, 4.45, [0.22,0.34,0.48], 19); // laptop screen
-  addOfficeChair(14.88, 9.0, 3.62, 0, 1);
+  // Secondary anti-glare desk along right wall Z=3.98..4.70 (shifted clear of X=15.56 interior curtain!)
+  addDesk(13.88, 9.0, 3.98, 15.32, 4.70, 1, '-Z');
+  op.box(14.04, 9.74, 4.18, 14.36, 9.84, 4.44, C_STEEL, 5); // laptop on aluminum riser
+  op.box(14.04, 9.84, 4.42, 14.36, 10.04, 4.45, [0.22,0.34,0.48], 19); // laptop screen
+  addOfficeChair(14.62, 9.0, 3.62, 0, 1);
   // Upright piano shifted clear of desk (1.13m chair gap!) + black/white keys + music stand + bench
   op.box(11.75, 9.0, 0.28, 13.15, 10.22, 0.84, C_DARK, 5);
   op.box(11.83, 9.72, 0.68, 13.07, 9.76, 0.86, C_WHITE, 11); // white keys
@@ -1605,8 +1621,8 @@
   addArt(11.96, 10.45, 0.23, 12.94, 11.35, 0.27, C_SLATE);
   // Open entry walkway (removed sofa that blocked the doorway at X=11.52, Z=3.78..4.78!) + art & floor lamp
   addArt(12.25, 10.45, 4.73, 13.30, 11.35, 4.77, C_TERRA);
-  op.cyl(13.86, 4.46, 9.0, 10.48, 0.016, C_BRASS, 17, 6); // corner floor lamp
-  op.sphere(13.86, 10.52, 4.46, 0.14, 0.12, 0.14, C_LED, 10, 10, 6);
+  op.cyl(13.62, 4.46, 9.0, 10.48, 0.016, C_BRASS, 17, 6); // corner floor lamp
+  op.sphere(13.62, 10.52, 4.46, 0.14, 0.12, 0.14, C_LED, 10, 10, 6);
   addPotPlant(13.86, 9.0, 0.50, 1.35, 0.20);
   // Atrium tall multi-trunk tree on T3 reaching into T4/T5!
   op.box(8.84, 9.0, 0.34, 11.38, 9.48, 1.48, C_WALNUT, 15);
@@ -1639,7 +1655,7 @@
   for (const mz of [2.25, 3.18, 4.18]) op.box(11.49, 12.1, mz-0.025, 11.55, 15.08, mz+0.025, C_BRONZE, 5);
   op.box(11.47, 14.30, 2.25, 11.57, 15.08, 4.18, C_WALL, 1); // header above WIC/Master opening
   // Master Bath
-  addBathtub(6.78, 12.1, 0.42, 8.55, 1.28, 0.58, false);
+  addBathtub(6.72, 12.1, 0.42, 8.46, 1.28, 0.58, false);
   addPendant(7.65, 0.85, 15.05, 13.85, 0.14);
   gls.glassX(6.18, 12.1, 0.25, 14.35, 1.45, C_GLASS_C);
   op.cyl(5.55, 0.30, 13.05, 14.38, 0.016, C_BRASS, 17, 6); // shower riser pipe
@@ -1677,7 +1693,7 @@
   op.cyl(13.55, 3.92, 12.1, 12.52, 0.22, C_TERRA, 13, 12);
   op.box(13.12, 13.02, 4.73, 13.98, 13.92, 4.76, C_LED, 10); // backlit vanity mirror halo
   op.box(13.16, 13.06, 4.715, 13.94, 13.88, 4.735, [0.80,0.88,0.92], 11);
-  addPotPlant(15.30, 12.1, 4.25, 1.5, 0.22);
+  addPotPlant(15.12, 12.1, 4.25, 1.5, 0.22);
   addLight(6.8, 15.0, 1.8, 5.8, 12.1, 15.2, true);
   addLight(10.1, 15.0, 3.1, 4.5, 12.1, 15.2, true);
   addLight(13.6, 15.0, 2.4, 6.4, 12.1, 15.2, true);
@@ -1701,13 +1717,13 @@
   op.box(5.05, 15.205, 0.42, 7.60, 15.216, 2.35, C_RUG, 13);
   addBed(5.06, 15.2, 0.50, 7.05, 1.98, 'left', C_SLATE);
   op.box(5.04, 15.2, 2.04, 5.44, 15.65, 2.40, C_WOOD, 4); // nightstand
-  addDesk(8.02, 15.2, 0.42, 8.60, 1.82, 1, 'X');
-  addOfficeChair(7.68, 15.2, 1.12, 1, 0);
+  addDesk(7.92, 15.2, 0.42, 8.50, 1.82, 1, 'X');
+  addOfficeChair(7.58, 15.2, 1.12, 1, 0);
   op.box(6.70, 15.2, 3.12, 8.45, 17.7, 3.70, C_WOOD, 4);
   addArt(4.96, 16.55, 0.85, 4.995, 17.35, 1.65, C_SLATE);
   // Con 1 (nightstand + rug + full ensuite WC1!)
   op.box(13.45, 15.205, 0.38, 15.60, 15.216, 2.35, C_RUG, 13);
-  addBed(13.48, 15.2, 0.45, 15.45, 1.92, 'left', C_SAGE);
+  addBed(13.44, 15.2, 0.45, 15.30, 1.92, 'left', C_SAGE);
   op.box(13.46, 15.2, 1.98, 13.88, 15.65, 2.34, C_WOOD, 4); // nightstand
   addDesk(13.80, 15.2, 4.02, 15.20, 4.60, 1, '-Z');
   addOfficeChair(14.50, 15.2, 3.72, 0, 1);
@@ -1757,7 +1773,7 @@
   op.cyl(5.06, 1.75, 19.22, 19.56, 0.015, C_BRASS, 17, 6); // gooseneck faucet
   op.box(5.06, 19.54, 1.735, 5.26, 19.57, 1.765, C_BRASS, 17);
   op.box(6.15, 19.90, 0.28, 6.75, 21.38, 0.62, C_STEEL, 5); // hood chimney
-  op.box(7.68, 18.3, 0.24, 8.60, 20.22, 0.94, C_STEEL, 5); // side-by-side fridge
+  op.box(7.66, 18.3, 0.24, 8.52, 20.22, 0.94, C_STEEL, 5); // side-by-side fridge
   // Fluted-walnut waterfall island + 3 barstools + 3 brass pendants
   op.box(6.35, 18.3, 2.02, 8.25, 19.18, 2.86, C_WALNUT, 15);
   op.box(6.32, 19.18, 1.98, 8.28, 19.25, 2.92, C_MARBLE, 16);
@@ -1797,7 +1813,7 @@
   op.box(12.90, 19.18, 0.34, 14.40, 20.06, 0.39, C_DARK, 5); // 70" TV
   op.box(12.35, 18.52, 0.28, 14.95, 18.88, 0.72, C_WALNUT, 4); // floating console
   op.box(12.40, 18.49, 0.32, 14.90, 18.52, 0.38, C_LED, 10);
-  addPotPlant(15.32, 18.3, 0.72, 1.7, 0.26);
+  addPotPlant(15.12, 18.3, 0.78, 1.7, 0.26);
   addLight(6.8, 21.32, 2.4, 6.6, 18.3, 21.5, false);
   addLight(10.1, 21.32, 3.1, 5.8, 18.3, 21.5, false);
   addLight(13.6, 21.32, 2.5, 6.8, 18.3, 21.5, true);
@@ -1976,14 +1992,17 @@
       }
     }
   }
-  function addCurtainPairX(o, g, xDrape, xSheer, y0, y1, z0, z1, amt, col) {
+  function addCurtainPairX(o, g, xDrape, xSheer, y0, y1, z0, z1, amt, col, showRod=false) {
     const half = (z1 - z0) * 0.5;
     const sheerT = clamp(amt / 0.5, 0, 1);
     const drapeT = clamp((amt - 0.5) / 0.5, 0, 1);
-    const sw = lerp(0.14, half + 0.01, sheerT);
-    const dw = lerp(0.28, half * 0.30, sheerT) + (half + 0.01 - half * 0.30) * drapeT;
-    // Sheer voile (inner, translucent pleated)
-    if (sw > 0.05) {
+    const minSw = Math.min(0.14, half * 0.15);
+    const minDw = Math.min(0.28, half * 0.24);
+    const sw = lerp(minSw, half + 0.01, sheerT);
+    const dw = lerp(minDw, half * 0.30, sheerT) + (half + 0.01 - half * 0.30) * drapeT;
+    if (showRod) o.box(xDrape - 0.018, y1 - 0.015, z0 - 0.02, xDrape + 0.018, y1 + 0.015, z1 + 0.02, C_BRONZE, 5);
+    // Sheer voile (window-side, translucent pleated)
+    if (sw > 0.04) {
       g.glassX(xSheer, y0 + 0.02, z0, y1 - 0.01, z0 + sw, C_SHEER, 20);
       g.glassX(xSheer, y0 + 0.02, z1 - sw, y1 - 0.01, z1, C_SHEER, 20);
     }
@@ -1997,11 +2016,19 @@
       }
     }
   }
-  function addRollerBlindX(o, x, y0, y1, z0, z1, amt, col) {
-    const h = (y1 - y0) * (0.06 + 0.92 * amt);
-    o.box(x - 0.02, y1 - 0.06, z0, x + 0.02, y1, z1, C_BRONZE, 5); // roller cassette
-    o.box(x - 0.012, y1 - h, z0 + 0.02, x + 0.012, y1 - 0.05, z1 - 0.02, col, 13);
-    o.box(x - 0.018, y1 - h - 0.025, z0 + 0.02, x + 0.018, y1 - h, z1 - 0.02, C_BRASS, 17); // bottom bar
+  function addRollerBlindX(o, g, x, y0, y1, z0, z1, amt, col, translucent=false) {
+    const h = (y1 - y0) * (0.05 + 0.93 * amt);
+    o.box(x - 0.022, y1 - 0.06, z0, x + 0.022, y1, z1, C_BRONZE, 5); // roller cassette
+    if (translucent && amt > 0.02) g.glassX(x, y1 - h, z0 + 0.02, y1 - 0.05, z1 - 0.02, [col[0], col[1], col[2], 0.58], 13);
+    else o.box(x - 0.012, y1 - h, z0 + 0.02, x + 0.012, y1 - 0.05, z1 - 0.02, col, 13);
+    o.box(x - 0.018, y1 - h - 0.025, z0 + 0.02, x + 0.018, y1 - h, z1 - 0.02, C_BRASS, 17); // bottom weight bar
+  }
+  function addRollerBlindZ(o, g, z, y0, y1, x0, x1, amt, col, translucent=false) {
+    const h = (y1 - y0) * (0.05 + 0.93 * amt);
+    o.box(x0, y1 - 0.06, z - 0.022, x1, y1, z + 0.022, C_BRONZE, 5); // roller cassette
+    if (translucent && amt > 0.02) g.glassZ(z, x0 + 0.02, y1 - h, x1 - 0.02, y1 - 0.05, [col[0], col[1], col[2], 0.58], 13);
+    else o.box(x0 + 0.02, y1 - h, z - 0.012, x1 - 0.02, y1 - 0.05, z + 0.012, col, 13);
+    o.box(x0 + 0.02, y1 - h - 0.025, z - 0.018, x1 - 0.02, y1 - h, z + 0.018, C_BRASS, 17);
   }
   function rebuildDynamic() {
     freeBuf(dynOpBuf); freeBuf(dynGlsBuf);
@@ -2015,23 +2042,54 @@
     }
     // Unified interactable fire/evacuation & interior doors across T1..Tum
     for (const d of DOORS) drawDoor(o, g, d);
-    // 2-layer curtains (rèm cửa) on NE facade T2..T6
-    const curtCols = {
-      T2: [0.85, 0.83, 0.79],
-      T3: [0.76, 0.75, 0.72],
-      T4: [0.72, 0.66, 0.60],
-      T5: [0.72, 0.78, 0.72],
-      T6: [0.86, 0.83, 0.78]
-    };
-    for (const lv of LEVELS.slice(2, 7)) {
-      const yt = lv.y + lv.h - 0.24;
-      addCurtainPairX(o, g, 15.68, 15.79, lv.y, yt, 0.24, 4.76, curtAmt, curtCols[lv.id]);
+    // --- PLACE-SUITABLE INTERIOR CURTAINS & BLINDS (strictly INSIDE every glass pane!) ---
+    // 1. T1 Shop NE front sunscreen roller blinds (shop bays only, leaving corridor door 3.70..4.70 clear!)
+    for (const [z0, z1] of [[0.28,1.34],[1.42,2.48],[2.56,3.56]]) {
+      addRollerBlindX(o, g, 15.74, 0.06, 2.70, z0, z1, curtAmt, [0.90,0.88,0.84], true);
     }
-    // Atrium interior privacy roller blinds (T3 Mom's room, T4 Master Bath, T4 Master Bed, T5 Con 2)
-    addRollerBlindX(o, 8.66, 9.04, 11.90, 0.24, 1.58, curtAmt, [0.88, 0.85, 0.80]);
-    addRollerBlindX(o, 8.66, 12.14, 15.00, 0.24, 1.58, curtAmt, [0.86, 0.84, 0.80]);
-    addRollerBlindX(o, 11.58, 12.14, 15.00, 0.24, 1.58, curtAmt, [0.86, 0.84, 0.80]);
-    addRollerBlindX(o, 8.66, 15.24, 18.10, 0.24, 1.58, curtAmt, [0.82, 0.86, 0.88]);
+    for (const [z0, z1] of [[0.28,1.34],[1.42,2.48],[2.56,3.59],[3.67,4.72]]) {
+      addRollerBlindX(o, g, 15.74, 2.82, 5.78, z0, z1, curtAmt, [0.90,0.88,0.84], true);
+    }
+    // T1 Shop <-> Private Corridor glass roller blinds (shop side Z=3.55)
+    for (const [x0, x1] of [[6.02,8.82],[8.86,11.66],[11.70,14.48]]) {
+      addRollerBlindZ(o, g, 3.55, 1.02, 2.68, x0, x1, curtAmt, [0.88,0.86,0.82], false);
+    }
+    // 2. Lửng acoustic glass office roller blinds (inside Lửng X=9.68)
+    for (const [z0, z1] of [[0.24,1.36],[1.38,2.49],[2.51,3.62],[3.64,4.76]]) {
+      addRollerBlindX(o, g, 9.68, 3.34, 5.74, z0, z1, curtAmt, [0.86,0.84,0.80], true);
+    }
+    // 3. T2 Open Office NE: 4 banded commercial sunscreen roller blinds (inside glass X=15.70) + lobby glass blinds (X=4.99)
+    for (const [z0, z1] of [[0.24,1.34],[1.38,2.48],[2.52,3.62],[3.66,4.76]]) {
+      addRollerBlindX(o, g, 15.70, 5.94, 8.72, z0, z1, curtAmt, [0.86,0.85,0.82], curtAmt < 0.75);
+    }
+    for (const [z0, z1] of [[0.24,1.35],[1.40,2.48],[2.52,3.60]]) {
+      addRollerBlindX(o, g, 4.99, 5.94, 8.82, z0, z1, curtAmt, [0.88,0.86,0.83], false);
+    }
+    // 4. T3..T6 Family Storeys NE facade: 2-layer pleated linen drape + sheer voile (X=15.56 / 15.70 — 37cm INSIDE glass!)
+    const curtCols = {
+      T3: [0.76, 0.75, 0.72], // Working room: slate-greige (anti-glare)
+      T4: [0.72, 0.66, 0.60], // Master: luxe warm taupe
+      T5: [0.72, 0.78, 0.72], // Con 1: soft muted sage
+      T6: [0.86, 0.83, 0.78]  // Living: airy cream-linen
+    };
+    for (const lv of LEVELS.slice(3, 7)) {
+      const yt = lv.y + lv.h - 0.24;
+      addCurtainPairX(o, g, 15.56, 15.70, lv.y, yt, 0.24, 4.76, curtAmt, curtCols[lv.id], false);
+    }
+    // 5. Atrium interior curtains & roller blinds (strictly inside each room!)
+    addCurtainPairX(o, g, 8.52, 8.63, 9.0, 11.86, 0.24, 1.58, curtAmt, [0.86,0.82,0.76], true); // T3 Mom's room: cozy 2-layer linen!
+    addRollerBlindX(o, g, 11.60, 9.04, 11.86, 0.24, 1.58, curtAmt, [0.74,0.73,0.70], false);     // T3 Working room: anti-glare blind
+    addRollerBlindX(o, g, 8.64, 12.14, 14.96, 0.24, 1.58, curtAmt, [0.86,0.84,0.80], false);     // T4 Master Bath: waterproof privacy blind
+    addRollerBlindX(o, g, 11.60, 12.14, 14.96, 0.24, 1.58, curtAmt, [0.74,0.68,0.62], false);    // T4 Master Bed: blackout blind
+    addRollerBlindX(o, g, 8.64, 15.24, 18.06, 0.24, 1.58, curtAmt, [0.76,0.81,0.85], false);     // T5 Con 2: slate-blue blackout blind
+    addRollerBlindX(o, g, 8.64, 18.34, 21.26, 0.24, 1.58, curtAmt, [0.90,0.88,0.84], true);      // T6 Kitchen: sheer midday blind
+    addRollerBlindX(o, g, 11.60, 18.34, 21.26, 0.24, 1.58, curtAmt, [0.90,0.88,0.84], true);     // T6 Living: sheer midday blind
+    // 6. Tum Altar <-> Terrace translucent linen blind (inside altar room X=7.31)
+    addRollerBlindX(o, g, 7.31, 21.54, 23.60, 1.77, 3.23, curtAmt, [0.88,0.84,0.78], true);
+    // 7. Rear SW corridor sunscreen roller blinds (T2..Tum, inside glass X=0.17 for afternoon sun!)
+    for (const lv of LEVELS.slice(2, 8)) {
+      addRollerBlindX(o, g, 0.17, lv.y + 0.18, lv.y + lv.h - 0.18, 1.89, 2.80, curtAmt, [0.86,0.85,0.82], true);
+    }
     if (lvAmt > 0.02) {
       const bladeH = 0.03 + 0.14 * lvAmt;
       for (const lv of LEVELS) for (let y = lv.y + 0.35; y < lv.y + lv.h - 0.25; y += 0.32)
@@ -2301,7 +2359,7 @@
       rects.push([11.44, 1.62, 11.60, 3.78]); // Study door 3.80..4.74 (sofa removed for clear entry!)
       rects.push([5.02, 0.68, 7.08, 2.36]); // Mom bed
       rects.push([14.26, 0.34, 15.18, 2.48]); // Engineer desk (leaves Z=2.48..3.64 open to balcony!)
-      rects.push([14.10, 3.96, 15.64, 4.72]); // Secondary anti-glare desk
+      rects.push([13.86, 3.96, 15.34, 4.72]); // Secondary anti-glare desk (clear of curtain)
       rects.push([11.73, 0.26, 13.17, 0.88]); // Piano
       rects.push([11.56, 1.68, 12.04, 3.74]); // Bookcase
     } else if (fi === 4) {
@@ -2421,7 +2479,21 @@
         if (score < bestScore) { best = { type: 'door', door: d }; bestScore = score; }
       }
     }
+    // Contextual curtain hint when standing near an interior window/atrium curtain (and no elevator/door is closer)
+    if (!best) {
+      const fi = player.floorIdx, px = player.x, pz = player.z;
+      const nearNE = fi >= 0 && fi <= 6 && fi !== 1 && px >= 13.6 && px <= 15.55 && pz >= 0.24 && pz <= 4.76;
+      const nearAtr = fi >= 3 && fi <= 6 && ((px >= 7.1 && px <= 8.55) || (px >= 11.65 && px <= 13.0 && fi !== 5)) && pz >= 0.22 && pz <= 2.35;
+      const nearLung = fi === 1 && px >= 8.1 && px <= 9.65;
+      const nearTum = fi === 7 && px >= 5.8 && px <= 7.28 && pz >= 1.5 && pz <= 3.5;
+      const nearSW = fi >= 2 && fi <= 7 && px >= 0.24 && px <= 1.15 && pz >= 1.85 && pz <= 2.85;
+      if (nearNE || nearAtr || nearLung || nearTum || nearSW) return { type: 'curtain' };
+    }
     return best;
+  }
+  function cycleCurtain() {
+    const cur = parseFloat(document.getElementById('curtainSlide').value);
+    setCurtain(cur < 0.25 ? 0.5 : (cur < 0.85 ? 1.0 : 0.0), true);
   }
   function triggerInteract() {
     const it = findInteractable();
@@ -2431,6 +2503,8 @@
       it.door.open = !it.door.open;
       document.getElementById('allDoorsOpen').checked = DOORS.every(d => d.open);
       rebuildDynamic(); syncElevUI(); dirty = true;
+    } else if (it.type === 'curtain') {
+      cycleCurtain();
     }
   }
   function syncElevUI() {
@@ -2446,14 +2520,24 @@
 
     const it = findInteractable();
     const prompt = document.getElementById('interactPrompt');
+    const kbd = document.getElementById('interactKey');
     if (it && it.type === 'elev') {
       const txt = (elev.floorIdx === player.floorIdx && elev.door > 0.5)
         ? 'Cửa đang mở — bước vào cabin'
         : `Gọi thang máy (đang ở ${lv.short})`;
+      kbd.textContent = 'E';
       document.getElementById('interactText').textContent = txt;
       prompt.classList.remove('hidden');
     } else if (it && it.type === 'door') {
+      kbd.textContent = 'E';
       document.getElementById('interactText').textContent = (it.door.open ? 'Đóng ' : 'Mở ') + it.door.label;
+      prompt.classList.remove('hidden');
+    } else if (it && it.type === 'curtain') {
+      const cv = parseFloat(document.getElementById('curtainSlide').value);
+      const pct = Math.round(cv * 100);
+      const nextLbl = cv < 0.25 ? 'kéo rèm voan (50%)' : (cv < 0.85 ? 'đóng kín rèm (100%)' : 'mở hết rèm (0%)');
+      kbd.textContent = 'R';
+      document.getElementById('interactText').textContent = `Rèm cửa: ${pct}% — bấm R để ${nextLbl}`;
       prompt.classList.remove('hidden');
     } else {
       prompt.classList.add('hidden');
@@ -2594,7 +2678,7 @@
     document.body.classList.toggle('fps-active', on);
     document.getElementById('crosshair').classList.toggle('hidden', !on);
     document.getElementById('fpsBanner').classList.toggle('hidden', !on);
-    document.getElementById('walkHint').classList.toggle('hidden', on);
+    document.getElementById('walkHint').classList.toggle('hidden', on || controlsHidden);
     document.getElementById('btnFpsLook').classList.toggle('active', on);
   });
   window.addEventListener('keydown', e => {
@@ -2611,11 +2695,10 @@
       }
       syncModeUI(); syncElevUI(); dirty = true;
     } else if (e.code === 'KeyE' && !e.repeat && !flyMode) {
-      triggerInteract();
+      const it = findInteractable();
+      if (it && it.type !== 'curtain') triggerInteract();
     } else if (e.code === 'KeyR' && !e.repeat) {
-      const cur = parseFloat(document.getElementById('curtainSlide').value);
-      const next = cur < 0.25 ? 0.5 : (cur < 0.85 ? 1.0 : 0.0);
-      setCurtain(next);
+      cycleCurtain();
     } else if (e.code === 'Space' && !e.repeat && !flyMode && mode === 'fp') {
       e.preventDefault();
       if (Math.abs(player.vy) < 0.05 && !(elev.playerInside && elev.state === 'moving')) player.vy = 4.6;
@@ -2623,6 +2706,7 @@
       const n = parseInt(e.code.replace('Digit', '')) - 1;
       if (n >= 0 && n < LEVELS.length) callElevator(n);
     } else if (e.code === 'KeyG' && !e.repeat) { showGrid = !showGrid; document.getElementById('showGrid').checked = showGrid; dirty = true; }
+    else if (e.code === 'KeyU' && !e.repeat) { toggleControls(); }
     else if (e.code === 'KeyH' && !e.repeat) { toggleHud(); }
     else if (e.code === 'Space') e.preventDefault();
   });
@@ -2676,14 +2760,34 @@
     dirty = true;
   }, { passive: false });
 
+  let controlsHidden = false, toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  function toggleControls() {
+    controlsHidden = !controlsHidden;
+    document.body.classList.toggle('controls-hidden', controlsHidden);
+    document.querySelector('.card-controls').classList.toggle('hidden', controlsHidden);
+    document.getElementById('roomsStrip').classList.toggle('hidden', controlsHidden);
+    document.getElementById('walkHint').classList.toggle('hidden', controlsHidden || document.pointerLockElement === canvas);
+    document.getElementById('btnShowControls').classList.toggle('hidden', !controlsHidden || document.getElementById('hud-root').classList.contains('hidden'));
+    document.getElementById('btnToggleControls').textContent = controlsHidden ? '🎛 Hiện nút (U)' : '🎛 Ẩn nút (U)';
+  }
   function toggleHud() {
     const h = document.getElementById('hud-root').classList.toggle('hidden');
+    document.body.classList.toggle('hud-hidden', h);
     document.getElementById('btnShowHud').classList.toggle('hidden', !h);
+    document.getElementById('btnShowControls').classList.toggle('hidden', h || !controlsHidden);
   }
   document.getElementById('modeFP').onclick = () => { mode = 'fp'; syncModeUI(); syncElevUI(); dirty = true; };
   document.getElementById('modeOrbit').onclick = () => { setFpsLock(false); mode = 'orbit'; syncModeUI(); syncElevUI(); dirty = true; };
   document.getElementById('btnFpsLook').onclick = () => setFpsLock(document.pointerLockElement !== canvas);
   document.getElementById('btnFly').onclick = () => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyV' }));
+  document.getElementById('btnToggleControls').onclick = toggleControls;
+  document.getElementById('btnShowControls').onclick = toggleControls;
   document.getElementById('btnHideHud').onclick = toggleHud;
   document.getElementById('btnShowHud').onclick = toggleHud;
   document.getElementById('btnPlaySun').onclick = () => { playingSun = !playingSun; document.getElementById('playIcon').textContent = playingSun ? '⏸' : '▶'; };
@@ -2699,12 +2803,17 @@
     DOORS.forEach(d => d.open = v);
     rebuildDynamic(); syncElevUI(); dirty = true;
   };
-  function setCurtain(v) {
+  function setCurtain(v, notify=false) {
     v = clamp(v, 0, 1);
+    const pct = Math.round(v * 100);
     document.getElementById('curtainSlide').value = v;
-    document.getElementById('curtainVal').textContent = Math.round(v * 100) + '%';
+    document.getElementById('curtainVal').textContent = pct + '%';
     document.querySelectorAll('.curt-btn').forEach(b => b.classList.toggle('active', Math.abs(parseFloat(b.dataset.curt) - v) < 0.12));
-    rebuildDynamic(); dirty = true;
+    rebuildDynamic(); syncElevUI(); dirty = true;
+    if (notify) {
+      const lbl = pct === 0 ? 'Đang mở (0%)' : (pct === 50 ? 'Voan lọc sáng (50%)' : (pct === 100 ? 'Đóng kín (100%)' : `${pct}%`));
+      showToast(`Rèm cửa: ${lbl}`);
+    }
   }
   document.getElementById('curtainSlide').oninput = e => setCurtain(parseFloat(e.target.value));
   document.querySelectorAll('.curt-btn').forEach(b => b.onclick = () => setCurtain(parseFloat(b.dataset.curt)));
