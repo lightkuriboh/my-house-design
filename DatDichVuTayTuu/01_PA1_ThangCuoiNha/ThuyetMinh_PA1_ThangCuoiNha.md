@@ -1,37 +1,48 @@
 # PA1 · Lõi Thang Cuối Nhà — Đất Dịch Vụ Tây Tựu (5×16m)
 
-> **Trạng thái:** Phương án chính đang phát triển.  
-> **Bản xem tương tác (mở trực tiếp bằng trình duyệt):** [MatBang_PA1_ThangCuoiNha.html](./MatBang_PA1_ThangCuoiNha.html)
+> **Trạng thái:** Hồ sơ thiết kế sơ bộ đầy đủ (đã tách 4 bộ CAD + PDF A3 + mô hình 3D FPS tương tác).  
+> **Mô hình 3D FPS (tối đa ánh sáng, có hàng xóm 7 tầng & đường đôi):** [House_3D_PA1_Walkthrough.html](./House_3D_PA1_Walkthrough.html)  
+> **Mặt bằng 2D tương tác (offline):** [MatBang_PA1_ThangCuoiNha.html](./MatBang_PA1_ThangCuoiNha.html)
 
-## 1. Thông số lô đất & quy mô
+## 1. Cấu trúc bộ hồ sơ PA1 (tách 4 bộ môn CAD độc lập)
+Mỗi bộ gồm **1 file `.dxf` chuẩn AC1009/R12 (đơn vị mm, 50 layer phân màu, mở trực tiếp trên CADCraft / AutoCAD / LibreCAD)** và **1 file `.pdf` vector khổ A3 ngang**:
+1. **[01_KienTruc_KetCau](./01_KienTruc_KetCau)** *(6 bản vẽ: `KC-01..02`, `KT-01..04`)* — Móng cọc BTCT, dầm giằng, kết cấu cột-dầm-sàn, mặt bằng T1–Mái, mặt cắt dọc A-A, mặt đứng Đông Bắc & Tây Nam.
+   - [BanVe_01_KienTruc_KetCau_PA1_CAD.dxf](./01_KienTruc_KetCau/BanVe_01_KienTruc_KetCau_PA1_CAD.dxf) · [HoSo_01_KienTruc_KetCau_PA1.pdf](./01_KienTruc_KetCau/HoSo_01_KienTruc_KetCau_PA1.pdf)
+2. **[02_VatLieu_HoanThien_Kinh](./02_VatLieu_HoanThien_Kinh)** *(3 bản vẽ: `VL-01..03`)* — Hoàn thiện sàn/tường/trần, bảng thống kê cửa/vách kính, chi tiết mái kính giếng trời `MK-01`.
+   - [BanVe_02_VatLieu_HoanThien_Kinh_PA1_CAD.dxf](./02_VatLieu_HoanThien_Kinh/BanVe_02_VatLieu_HoanThien_Kinh_PA1_CAD.dxf) · [HoSo_02_VatLieu_HoanThien_Kinh_PA1.pdf](./02_VatLieu_HoanThien_Kinh/HoSo_02_VatLieu_HoanThien_Kinh_PA1.pdf)
+3. **[03_DienNuoc_MEP](./03_DienNuoc_MEP)** *(3 bản vẽ: `ME-01..02`, `CN-01`)* — Điện chiếu sáng, ổ cắm, LAN Cat6A, điều hòa, sạc EV 7 kW, báo cháy PCCC, Solar PV Hybrid 5,5 kWp, cấp thoát nước & sơ đồ đứng 2 hộp kỹ thuật `HKT-1 / HKT-2`.
+   - [BanVe_03_DienNuoc_MEP_PA1_CAD.dxf](./03_DienNuoc_MEP/BanVe_03_DienNuoc_MEP_PA1_CAD.dxf) · [HoSo_03_DienNuoc_MEP_PA1.pdf](./03_DienNuoc_MEP/HoSo_03_DienNuoc_MEP_PA1.pdf)
+4. **[04_NoiThat_GiaDung](./04_NoiThat_GiaDung)** *(3 bản vẽ: `NT-01..03` + thuyết minh)* — Bố trí nội thất & thiết bị gia dụng thiết yếu T1–Tum.
+   - [BanVe_04_NoiThat_GiaDung_PA1_CAD.dxf](./04_NoiThat_GiaDung/BanVe_04_NoiThat_GiaDung_PA1_CAD.dxf) · [HoSo_04_NoiThat_GiaDung_PA1.pdf](./04_NoiThat_GiaDung/HoSo_04_NoiThat_GiaDung_PA1.pdf) · [ThietKe_04_NoiThat_GiaDung_PA1.md](./04_NoiThat_GiaDung/ThietKe_04_NoiThat_GiaDung_PA1.md)
+
+## 2. Thông số lô đất & quyết định thiết kế đã chốt
 - **Lô đất:** `5,0 × 16,0 m = 80,0 m²` (xây hết đất, tường bao `220 mm` → lọt lòng `4,56 × 15,56 m`).
-- **Mặt trước (Đông Bắc):** Vỉa hè `2 m` + đường `4 m` + đường `4 m` + vỉa hè `2 m` (tổng lộ giới `12 m`). Ban công hở T2–T6 **đua `1,0 m`** ngoài chỉ giới *(tạm tính, kiểm tra lại GPXD 1/500 ô DV cụ thể)*.
-- **Mặt sau (Tây Nam):** Ngõ cứu hỏa tiêu chuẩn (lối thoát nạn thứ 2; không đua ban công ra ngoài ranh `16 m`).
-- **Quy mô:** `6 tầng + 1 tầng lửng (≤ 65% sàn T1 ≈ 50 m²) + 1 tum (≤ 30% sàn mái ≈ 24 m²)`.
-- **Tổng chiều cao:** `~24,0 m` (`T1 3,3m · Lửng 2,6m · T2–T5 3,1m × 4 · T6 3,2m · Tum 2,5m`).
-- **Hệ số sử dụng đất (FAR):** `~6,73–6,77` *(≤ 7,0 theo QCVN 01:2021/BXD)*.
+- **Mặt trước (Đông Bắc):** Vỉa hè `2 m` + đường `4 m` + đường `4 m` ngược chiều + vỉa hè `2 m` (lộ giới `12 m`). Ban công hở T2–T6 đua **`1,0 m`** *(tạm tính, kiểm tra lại GPXD 1/500 ô DV cụ thể)*.
+- **Mặt sau (Tây Nam):** Ngõ cứu hỏa tiêu chuẩn (`~3,5 m`, không đua ban công).
+- **Quy mô & chiều cao:** `6 tầng + 1 tầng lửng + 1 tum` — cao mái Tum **`24,00 m`** (chóp kính giếng trời **`+24,55 m`**).
+  - `T1 ±0,00 (3,3m)` · `Lửng +3,30 (2,6m)` · `T2 +5,90 (3,1m)` · `T3 +9,00 (3,1m)` · `T4 +12,10 (3,1m)` · `T5 +15,20 (3,1m)` · `T6 +18,30 (3,2m)` · `Tum +21,50 (2,5m)`.
+- **Hệ số sử dụng đất (FAR):** `538,2 / 80 =` **`6,73 lần`** *(≤ 7,0 theo QCVN 01:2021/BXD)*. Lửng `~50 m²` (`62,5% ≤ 65%`), mái cứng Tum `~23,8 m²` (`29,8% ≤ 30%`).
+- **Giải pháp tối đa ánh sáng tự nhiên:**
+  - **Giếng trời nới rộng `2,80 × 1,40 m = 3,92 m²`** (+26% so với `2,6×1,2m`), bắt đầu từ sàn `T3` thẳng lên mái Tum, tường sơn trắng phản xạ `>90%`, mái kính dán cường lực `13,52 mm` nâng cao `+550 mm` có chớp gió 4 phía.
+  - **Mặt tiền Đông Bắc:** Kính hộp **Low-E 24 mm** (`6+12Ar+6`, trung tính ấm, `VLT ≥ 68%`) kịch trần, thông tầng `5,9 m` tại T1+Lửng, lan can ban công **kính cường lực 12 mm không khung**.
+  - **Mặt sau Tây Nam & lõi thang:** **Thang máy kính** MRL 450 kg, vách kính thang bộ + hành lang sau `0,95 m` lắp kính Low-E kèm **lam nhôm ngang chắn nắng chiều**.
+  - **Vách kính nội bộ:** Cửa kính kịch trần rộng `1,40 m` từ phòng Mẹ (T3), phòng Làm việc (T3), Master Bath & Master (T4), Con 2 & WC1 (T5) mở thẳng vào giếng trời; ô kính trên cao dọc hành lang T3/T5.
 
-## 2. Cấu tạo lõi thang cuối nhà (`x = 0,22..4,92 m`)
-- **Thang máy MRL 450 kg:** `1,60 × 1,65 m`, cửa mở `750–800 mm` quay thẳng ra sảnh (vừa xe lăn), lắp thẻ từ phân tầng.
-- **Thang bộ chữ U:** `3,40 × 1,96 m` (2 vế `0,94 m` + khe `0,08 m`), chiếu nghỉ mở cửa sổ ra ngõ cứu hỏa.
-- **Hành lang sau:** Rộng `0,95 m`, ở T1 mở thẳng ra cửa thoát hiểm ngõ cứu hỏa Tây Nam.
-- **Ô kỹ thuật / WC sau thang máy:** `1,80 × 1,65 m ≈ 3,0 m²` (WC chung/phụ thoáng trực tiếp ra ngõ sau, kèm trục MEP).
-- **Sảnh thang:** Rộng `1,30 m × 4,56 m ≈ 5,9 m²`; tách khối cho thuê bằng cửa/vách kính ngăn cháy **EI60** tại trục `4,92 m`.
-- **Khoang sử dụng phía trước:** `4,56 × 10,86 m ≈ 49,5 m²` sạch, không cột giữa — linh hoạt phân tách bằng vách nhẹ/kính.
+## 3. Lưới trục kết cấu (dùng chung cho cả 4 file DXF)
+- **Trục dọc (theo chiều sâu `X`, mm):** `1 (110)` · `2 (3720)` · `3 (8720)` · `4 (11620)` · `5 (15890)` — nhịp lớn nhất `5,00 m`, không có cột giữa phòng.
+- **Trục ngang (theo bề rộng `Y`, mm):** `A (110)` · `B (4890)` — 10 cột `220×400` (T1–T3) / `220×350` (T4–T6) nằm âm hoàn toàn trong tường biên `220 mm`.
+- **Móng:** 26 tim cọc BTCT `250×250` (4 đài biên 2 cọc, 6 đài giữa 3 cọc), dầm giằng `300×600`, hố PIT thang máy `-1,40 m`, bể nước ngầm Inox `4 m³`, bể phốt `3,5 m³`. *(Cần kiểm toán lại theo hồ sơ khảo sát địa chất thực tế.)*
 
-## 3. Phân tầng công năng
-| Tầng | Cao độ | Thuê 3 tầng (`T1 + Lửng + T2`) | Thuê 2 tầng (`T1 + Lửng`) |
+## 4. Phân tầng công năng (chế độ mặc định: thuê `T1 + Lửng + T2`)
+| Tầng | Cao độ | Công năng chính | Diện tích lọt lòng chính |
 |---|---|---|---|
-| **Tum** | `+21,5 m` | Phòng thờ `11,8 m²` (quay ĐB) + Giặt phơi `7,4 m²` (mái kính lam) + Sân thượng ĐB `~25,7 m²` | Giống bên trái |
-| **T6** | `+18,3 m` | Khách/SHC `20,0 m²` (ĐB) + Ăn `8,7 m²` + Bếp & đảo `17,7 m²` + WC `3,0 m²` + BC `1,0 m` | Giống bên trái |
-| **T5** | `+15,2 m` | **2 PN Con** (ngay dưới Khách T6): Con 1 `16,4 m²` + WC1 `3,6 m²` · Con 2 `13,8 m²` + WC2 `4,0 m²` + BC `1,0 m` | Giống bên trái |
-| **T4** | `+12,1 m` | **Master Suite** (kẹp giữa T3 LV & T5 Con): PN `20,0 m²` (ĐB) + WIC `8,7 m²` + Tắm bồn `12,6 m²` + BC `1,0 m` | Giống bên trái |
-| **T3** | `+9,0 m` | **Làm việc chính `20,0 m²` (ĐB)** + PN Mẹ `13,8 m²` + Tắm bồn `6,1 m²` + WC `3,0 m²` + BC `1,0 m` | **Làm việc chính `20,0 m²` (ĐB)** + Thư viện/SHC `17,7 m²` + WC `4,0 m²` + BC `1,0 m` |
-| **T2** | `+5,9 m` | **VP thông sàn `49,5 m²`** (10–14 chỗ) + WC `3,0 m²` + BC `1,0 m` *(trần T2 kín)* | **PN Mẹ `20,0 m²` (ĐB)** + Tắm bồn `6,1 m²` + SHC `17,7 m²` + WC `3,0 m²` + BC `1,0 m` |
-| **Lửng** | `+3,3 m` | **Cho thuê kèm T1:** Sàn `22,1 m²` + WC `3,0 m²` + Thông tầng `27,4 m²` *(~50 m² phủ bì)* | Giống bên trái |
-| **T1** | `±0,0 m` | **Shop `37,0 m²` + HL riêng `1,15 m` (EI60)** *hoặc* **Gara `49,5 m²`** + WC `3,0 m²` + thoát hiểm sau | Giống bên trái |
+| **Tum** | `+21,5 m` | Phòng thờ (quay ĐB) + Giặt phơi (mái kính) + Sân thượng ĐB | Thờ `11,3` · Giặt `7,3` · Sân `~25,1 m²` |
+| **T6** | `+18,3 m` | Khách/SHC (ĐB) + Khu ăn + Bếp & đảo + WC | Khách `19,4` · Ăn `8,9` · Bếp `17,3 m²` |
+| **T5** | `+15,2 m` | 2 PN Con (ngay dưới Khách T6) + 2 WC khép kín | Con 1 `16,0` + WC `3,4` · Con 2 `13,5` + WC `3,9 m²` |
+| **T4** | `+12,1 m` | Master Suite (kẹp giữa LV T3 & Con T5) | PN `19,4` · WIC `8,9` · Tắm bồn `12,4 m²` |
+| **T3** | `+9,0 m` | Phòng Làm Việc chính (ĐB) + PN Mẹ + Tắm bồn + WC | LV `19,4` · Mẹ `13,5` · Tắm Mẹ `6,1` · WC `3,0 m²` |
+| **T2** | `+5,9 m` | Văn phòng thông sàn (10–14 chỗ) + WC + BC `1,0 m` | `49,5 m²` thông sàn *(sàn `140 mm` cách âm)* |
+| **Lửng** | `+3,3 m` | Cho thuê kèm T1 (shophouse duplex) + WC | Sàn `22,1` · Thông tầng `27,4 m²` *(~50 m² phủ bì)* |
+| **T1** | `±0,0 m` | Shop + Hành lang riêng `1,15 m` (EI60) *(hoặc tháo vách → Gara)* | Shop `37,0` · HL `12,5` · WC `3,0 m²` |
 
-## 4. Các điểm cần tinh chỉnh tiếp theo cho PA1
-- **Giếng trời phụ giữa nhà** (hiện `2,6 × 1,2 m = 3,1 m²`): có thể nới lên `3,0 × 1,4 m` (`~4,2 m²`) + dùng thang máy kính để phòng Mẹ (T3, nếu thuê cả T2) và Con 2 (T5) sáng thoáng hơn.
-- **Vị trí giếng trời bắt đầu:** từ sàn `T3` (nếu thuê `T1+Lửng+T2`) hoặc từ sàn `T2` (nếu chỉ thuê `T1+Lửng`).
-- **Chỗ đỗ xe:** xác nhận giữ `T1` làm gara hay cân nhắc thêm **bán hầm**.
+*(Dự phòng linh hoạt: `HKT-2` chờ sẵn đầu bịt cấp/thoát nước tại T2 để dễ chuyển T2 thành tầng của Mẹ nếu sau này chỉ cho thuê `T1 + Lửng`.)*

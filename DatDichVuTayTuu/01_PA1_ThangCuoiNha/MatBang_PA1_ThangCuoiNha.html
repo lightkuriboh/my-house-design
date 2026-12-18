@@ -144,7 +144,7 @@
     <header>
       <div class="head-row">
         <h1>PA1 · Thang cuối nhà — Đất Dịch Vụ Tây Tựu (5×16m) <span class="badge ">Phương án chính</span></h1>
-        <span class="meta-mono">80 m² · 6 tầng + 1 lửng + 1 tum · Cao ~24,0 m · FAR ~6,75</span>
+        <span class="meta-mono">80 m² · 6 tầng + 1 lửng + 1 tum · Cao ~24,0 m · FAR ~6,73</span>
       </div>
       <div class="meta-list">
         <span><strong>Trước (ĐB):</strong> Vỉa hè 2m + đường 4m+4m + vỉa hè 2m (12m)</span>
@@ -177,7 +177,7 @@
       const rent3 = st.rental === '3floor';
       const t1Shop = st.t1Mode === 'shop';
       const balcony = { x: 16.0, y: 0.22, w: 1.0, h: 4.56, zone: 'outdoor', name: 'Ban công', sub: '1,0m', area: '4,6 m²', vertical: true, detail: 'Ban công hở hướng Đông Bắc đua 1,0m ngoài chỉ giới đường đỏ (tạm tính, kiểm tra lại GPXD 1/500).' };
-      const atrium = { x: 8.80, y: 0.22, w: 2.60, h: 1.20, zone: 'void', name: 'Giếng trời', sub: '2,6×1,2m', area: '3,1 m²', detail: rent3 ? 'Bắt đầu từ sàn T3 thẳng lên mái Tum (trần T2 kín để cách âm & ngăn cháy tuyệt đối với VP). Có phễu thoát nước đáy & chớp gió trên mái.' : 'Bắt đầu từ sàn T2 thẳng lên mái Tum (trần Lửng kín). Có phễu thoát nước đáy & chớp gió trên mái.' };
+      const atrium = { x: 8.72, y: 0.22, w: 2.80, h: 1.40, zone: 'void', name: 'Giếng trời', sub: '2,8×1,4m', area: '3,9 m²', detail: rent3 ? 'Nới rộng 2,80×1,40m (+26%). Bắt đầu từ sàn T3 thẳng lên mái Tum (+24,55m có chớp gió 4 phía). Trần T2 kín cách âm & ngăn cháy.' : 'Nới rộng 2,80×1,40m (+26%). Bắt đầu từ sàn T2 thẳng lên mái Tum (+24,55m có chớp gió 4 phía).' };
 
       switch (floorId) {
         case 'T1':
@@ -238,17 +238,17 @@
             notes: ['Tổng sàn kinh doanh T1 + Lửng + T2 ≈ 160–170 m² (dưới mốc 200 m² bảo hiểm cháy nổ bắt buộc theo NĐ 105/2025/NĐ-CP).', 'Lắp công tơ điện/nước phụ riêng + thẻ từ thang máy khóa từ T3 trở lên.']
           } : {
             title: 'Tầng 2 · Không gian của Mẹ (ĐB) + Phòng SHC / Đọc sách',
-            shortFunc: 'PN Mẹ 20 m² (ĐB) + Tắm bồn 6,1 m² + SHC 17,7 m²',
+            shortFunc: 'PN Mẹ 19,4 m² (ĐB) + Tắm bồn 6,1 m² + SHC 17,3 m²',
             shortNote: 'Tầng ở thấp nhất · Cần cách âm sàn T2',
             tag: 'bedroom',
             summary: 'Khi chỉ thuê T1 + Lửng: Mẹ ở tầng thấp nhất, lấy trọn mặt tiền Đông Bắc sáng mát + tắm bồn tắm + SHC ngay cạnh.',
             rooms: [
               ...coreRooms(false, false, 'WC tầng'),
-              { x: 4.92, y: 0.22, w: 3.88, h: 4.56, zone: 'living', name: 'Phòng SHC / Đọc sách', sub: '3,88 × 4,56 m', area: '17,7 m²', detail: 'Xem TV, uống trà ngay cạnh phòng Mẹ — Mẹ không phải lên T6 sinh hoạt cùng con cháu.' },
+              { x: 4.92, y: 0.22, w: 3.80, h: 4.56, zone: 'living', name: 'Phòng SHC / Đọc sách', sub: '3,80 × 4,56 m', area: '17,3 m²', detail: 'Xem TV, uống trà ngay cạnh phòng Mẹ — Mẹ không phải lên T6 sinh hoạt cùng con cháu.' },
               atrium,
-              { x: 8.80, y: 1.42, w: 2.60, h: 2.36, zone: 'bath', name: 'Tắm Mẹ (bồn tắm)', sub: '2,6 × 2,36 m', area: '6,1 m²', kind: 'bath-mom', detail: 'Bồn tắm nằm 1,55m thành thấp có thanh vịn + sen đứng riêng + lavabo + WC, cửa sổ thoáng ra giếng trời.' },
-              { x: 8.80, y: 3.78, w: 2.60, h: 1.00, zone: 'core', name: 'Hành lang', sub: '1,0m', area: '2,6 m²', detail: 'Rộng cho xe lăn đi thẳng vào phòng ngủ Mẹ.' },
-              { x: 11.40, y: 0.22, w: 4.38, h: 4.56, zone: 'bedroom', name: 'Phòng ngủ Mẹ', sub: '4,38 × 4,56 m · ĐB', area: '20,0 m²', kind: 'bed', detail: 'Thoáng mát hướng Đông Bắc, ban công trồng cây 1,0m.' },
+              { x: 8.72, y: 1.62, w: 2.80, h: 2.16, zone: 'bath', name: 'Tắm Mẹ (bồn tắm)', sub: '2,8 × 2,16 m', area: '6,1 m²', kind: 'bath-mom', detail: 'Bồn tắm nằm 1,60m thành thấp có thanh vịn + sen đứng riêng + lavabo + WC, cửa sổ thoáng ra giếng trời.' },
+              { x: 8.72, y: 3.78, w: 2.80, h: 1.00, zone: 'core', name: 'Hành lang', sub: '1,0m', area: '2,6 m²', detail: 'Rộng cho xe lăn đi thẳng vào phòng ngủ Mẹ.' },
+              { x: 11.52, y: 0.22, w: 4.26, h: 4.56, zone: 'bedroom', name: 'Phòng ngủ Mẹ', sub: '4,26 × 4,56 m · ĐB', area: '19,4 m²', kind: 'bed', detail: 'Thoáng mát hướng Đông Bắc, ban công trồng cây 1,0m.' },
               balcony
             ],
             fireLines: [],
@@ -257,35 +257,35 @@
         case 'T3':
           return rent3 ? {
             title: 'Tầng 3 · Phòng Làm Việc chính (ĐB) + Phòng Mẹ (sau)',
-            shortFunc: 'Làm việc chính 20 m² (ĐB) + PN Mẹ 13,8 m² + Tắm bồn 6,1 m²',
+            shortFunc: 'Làm việc chính 19,4 m² (ĐB) + PN Mẹ 13,5 m² + Tắm bồn 6,1 m²',
             shortNote: 'Ngay dưới Master T4 · Mẹ lấy sáng giếng trời',
             tag: 'work',
-            summary: 'Phòng Làm Việc chính ở mặt tiền Đông Bắc ngập sáng tự nhiên (~20 m²), ngay dưới Master T4. Phòng Mẹ (~13,8 m²) + tắm bồn (~6,1 m²) khép kín phía sau.',
+            summary: 'Phòng Làm Việc chính ở mặt tiền Đông Bắc ngập sáng tự nhiên (~19,4 m²), ngay dưới Master T4. Phòng Mẹ (~13,5 m²) + tắm bồn (~6,1 m²) khép kín phía sau.',
             rooms: [
               ...coreRooms(false, false, 'WC tầng'),
-              { x: 4.92, y: 0.22, w: 3.88, h: 3.56, zone: 'bedroom', name: 'Phòng ngủ Mẹ', sub: '3,88 × 3,56 m', area: '13,8 m²', kind: 'bed', bedSide: 'left', detail: 'Khép kín với phòng tắm 6,1 m², cửa sổ mở ra giếng trời 2,6×1,2m. Tách biệt với hành lang 1,0m lên phòng làm việc.' },
-              { x: 4.92, y: 3.78, w: 6.48, h: 1.00, zone: 'core', name: 'Hành lang lên phòng LV', sub: 'rộng 1,0m', area: '6,5 m²', detail: 'Dẫn thẳng từ sảnh thang lên phòng làm việc mặt tiền, không đi qua phòng Mẹ.' },
+              { x: 4.92, y: 0.22, w: 3.80, h: 3.56, zone: 'bedroom', name: 'Phòng ngủ Mẹ', sub: '3,80 × 3,56 m', area: '13,5 m²', kind: 'bed', bedSide: 'left', detail: 'Khép kín với phòng tắm 6,1 m², cửa sổ mở ra giếng trời 2,8×1,4m. Tách biệt với hành lang 1,0m lên phòng làm việc.' },
+              { x: 4.92, y: 3.78, w: 6.60, h: 1.00, zone: 'core', name: 'Hành lang lên phòng LV', sub: 'rộng 1,0m', area: '6,5 m²', detail: 'Dẫn thẳng từ sảnh thang lên phòng làm việc mặt tiền, không đi qua phòng Mẹ.' },
               atrium,
-              { x: 8.80, y: 1.42, w: 2.60, h: 2.36, zone: 'bath', name: 'Tắm Mẹ (bồn tắm)', sub: '2,6 × 2,36 m', area: '6,1 m²', kind: 'bath-mom', detail: 'Bồn tắm nằm 1,55m thành thấp có thanh vịn + sen đứng riêng + lavabo + WC, thoáng ra giếng trời.' },
-              { x: 11.40, y: 0.22, w: 4.38, h: 4.56, zone: 'work', name: 'Phòng Làm Việc chính', sub: '4,38 × 4,56 m · Mặt tiền ĐB', area: '20,0 m²', detail: 'Đủ 2 bàn WFH rộng, tủ sách lớn, tràn ngập ánh sáng tự nhiên sáng dịu hướng Đông Bắc + ban công 1,0m.' },
+              { x: 8.72, y: 1.62, w: 2.80, h: 2.16, zone: 'bath', name: 'Tắm Mẹ (bồn tắm)', sub: '2,8 × 2,16 m', area: '6,1 m²', kind: 'bath-mom', detail: 'Bồn tắm nằm 1,60m thành thấp có thanh vịn + sen đứng riêng + lavabo + WC, thoáng ra giếng trời.' },
+              { x: 11.52, y: 0.22, w: 4.26, h: 4.56, zone: 'work', name: 'Phòng Làm Việc chính', sub: '4,26 × 4,56 m · Mặt tiền ĐB', area: '19,4 m²', detail: 'Đủ 2 bàn WFH rộng, tủ sách lớn, tràn ngập ánh sáng tự nhiên sáng dịu hướng Đông Bắc + ban công 1,0m.' },
               balcony
             ],
             fireLines: [],
             notes: ['Điểm cần tối ưu ở bước tiếp theo: nếu thuê cả T2, có thể nới giếng trời lên 3,0×1,4m (~4,2 m²) + dùng thang máy kính để phòng Mẹ sáng & thoáng gió hơn.', 'Người ngồi làm việc dùng WC tầng 3,0 m² phía sau thang máy.']
           } : {
             title: 'Tầng 3 · Phòng Làm Việc chính (ĐB) + Thư viện / SHC',
-            shortFunc: 'Làm việc chính 20 m² (ĐB) + Thư viện/SHC 17,7 m² + WC 4 m²',
+            shortFunc: 'Làm việc chính 19,4 m² (ĐB) + Thư viện/SHC 17,3 m² + WC 4 m²',
             shortNote: 'Ngay dưới Master T4',
             tag: 'work',
             summary: 'Nguyên tầng làm việc & thư giãn nằm ngay dưới Master T4 (chỉ 1 nhịp thang bộ).',
             rooms: [
               ...coreRooms(false, false, 'Kho đồ'),
-              { x: 4.92, y: 0.22, w: 3.88, h: 4.56, zone: 'living', name: 'Thư viện / SHC / Khách', sub: '3,88 × 4,56 m', area: '17,7 m²', detail: 'Không gian mở cho sofa đọc sách, đàn piano, tiếp đối tác hoặc làm phòng khách ngủ lại.' },
+              { x: 4.92, y: 0.22, w: 3.80, h: 4.56, zone: 'living', name: 'Thư viện / SHC / Khách', sub: '3,80 × 4,56 m', area: '17,3 m²', detail: 'Không gian mở cho sofa đọc sách, đàn piano, tiếp đối tác hoặc làm phòng khách ngủ lại.' },
               atrium,
-              { x: 8.80, y: 1.42, w: 1.70, h: 2.36, zone: 'bath', name: 'WC phụ', sub: '1,7×2,36', area: '4,0 m²', detail: 'WC cho tầng làm việc, thoáng ra giếng trời.' },
-              { x: 10.50, y: 1.42, w: 0.90, h: 2.36, zone: 'core', name: 'Tủ sách', sub: '0,9m', area: '2,1 m²', vertical: true, detail: 'Tủ hồ sơ/sách âm tường.' },
-              { x: 8.80, y: 3.78, w: 2.60, h: 1.00, zone: 'core', name: 'Hành lang', sub: '1,0m', area: '2,6 m²', detail: 'Lối nối giữa thư viện và phòng làm việc chính.' },
-              { x: 11.40, y: 0.22, w: 4.38, h: 4.56, zone: 'work', name: 'Phòng Làm Việc chính', sub: '4,38 × 4,56 m · Mặt tiền ĐB', area: '20,0 m²', detail: 'Ánh sáng tự nhiên trực tiếp hướng Đông Bắc, ban công 1,0m.' },
+              { x: 8.72, y: 1.62, w: 1.80, h: 2.16, zone: 'bath', name: 'WC phụ', sub: '1,7×2,36', area: '3,9 m²', detail: 'WC cho tầng làm việc, thoáng ra giếng trời.' },
+              { x: 10.52, y: 1.62, w: 1.00, h: 2.16, zone: 'core', name: 'Tủ sách', sub: '0,9m', area: '2,1 m²', vertical: true, detail: 'Tủ hồ sơ/sách âm tường.' },
+              { x: 8.72, y: 3.78, w: 2.80, h: 1.00, zone: 'core', name: 'Hành lang', sub: '1,0m', area: '2,6 m²', detail: 'Lối nối giữa thư viện và phòng làm việc chính.' },
+              { x: 11.52, y: 0.22, w: 4.26, h: 4.56, zone: 'work', name: 'Phòng Làm Việc chính', sub: '4,26 × 4,56 m · Mặt tiền ĐB', area: '19,4 m²', detail: 'Ánh sáng tự nhiên trực tiếp hướng Đông Bắc, ban công 1,0m.' },
               balcony
             ],
             fireLines: [],
@@ -294,17 +294,17 @@
         case 'T4':
           return {
             title: 'Tầng 4 · Master Suite (Ngay trên Làm việc T3, dưới Con T5)',
-            shortFunc: 'PN Master 20 m² (ĐB) + WIC 8,7 m² + Tắm lớn 12,6 m²',
+            shortFunc: 'PN Master 19,4 m² (ĐB) + WIC 8,9 m² + Tắm lớn 12,4 m²',
             shortNote: 'Liên thông 1 mạch, bồn tắm nhìn giếng trời',
             tag: 'bedroom',
-            summary: '1 nhịp thang xuống Phòng Làm Việc (T3), 1 nhịp thang lên Phòng các Con (T5). Master Bath ~12,6 m² nhìn giếng trời cây xanh cực kín đáo.',
+            summary: '1 nhịp thang xuống Phòng Làm Việc (T3), 1 nhịp thang lên Phòng các Con (T5). Master Bath ~12,4 m² nhìn giếng trời cây xanh cực kín đáo.',
             rooms: [
               ...coreRooms(false, false, 'Kho / Giặt'),
-              { x: 4.92, y: 0.22, w: 3.88, h: 3.26, zone: 'bath', name: 'Master Bathroom', sub: '3,88 × 3,26 m · Bồn tắm', area: '12,6 m²', kind: 'bath-master', detail: 'Bồn tắm freestanding 1,75m sát vách kính nhìn ra giếng trời cây xanh, cabin tắm đứng 1,1×1,1m, lavabo đôi 1,7m, WC riêng.' },
-              { x: 4.92, y: 3.48, w: 3.88, h: 1.30, zone: 'core', name: 'Lối vào Master', sub: '1,3m + tủ phụ kiện', area: '5,0 m²', detail: 'Cửa khóa riêng tại sảnh thang, vách tủ túi xách/giày dọc tường dưới.' },
+              { x: 4.92, y: 0.22, w: 3.80, h: 3.26, zone: 'bath', name: 'Master Bathroom', sub: '3,80 × 3,26 m · Bồn tắm', area: '12,4 m²', kind: 'bath-master', detail: 'Bồn tắm freestanding 1,75m sát vách kính nhìn ra giếng trời cây xanh, cabin tắm đứng 1,1×1,1m, lavabo đôi 1,7m, WC riêng.' },
+              { x: 4.92, y: 3.48, w: 3.80, h: 1.30, zone: 'core', name: 'Lối vào Master', sub: '1,3m + tủ phụ kiện', area: '5,0 m²', detail: 'Cửa khóa riêng tại sảnh thang, vách tủ túi xách/giày dọc tường dưới.' },
               atrium,
-              { x: 8.80, y: 1.42, w: 2.60, h: 3.36, zone: 'bedroom', name: 'Walk-in Closet', sub: '2,6 × 3,36 m', area: '8,7 m²', detail: 'Phòng thay đồ liên thông giữa Master và phòng tắm, đón sáng từ giếng trời.' },
-              { x: 11.40, y: 0.22, w: 4.38, h: 4.56, zone: 'bedroom', name: 'Phòng ngủ Master', sub: '4,38 × 4,56 m · ĐB', area: '20,0 m²', kind: 'bed-king', detail: 'Giường King 2,0×2,2m, tab đầu giường, ghế đọc sách/bàn trang điểm, ban công ĐB 1,0m.' },
+              { x: 8.72, y: 1.62, w: 2.80, h: 3.16, zone: 'bedroom', name: 'Walk-in Closet', sub: '2,8 × 3,16 m', area: '8,9 m²', detail: 'Phòng thay đồ liên thông giữa Master và phòng tắm, đón sáng từ giếng trời.' },
+              { x: 11.52, y: 0.22, w: 4.26, h: 4.56, zone: 'bedroom', name: 'Phòng ngủ Master', sub: '4,26 × 4,56 m · ĐB', area: '19,4 m²', kind: 'bed-king', detail: 'Giường King 2,0×2,2m, tab đầu giường, ghế đọc sách/bàn trang điểm, ban công ĐB 1,0m.' },
               balcony
             ],
             fireLines: [],
@@ -313,20 +313,20 @@
         case 'T5':
           return {
             title: 'Tầng 5 · 2 Phòng ngủ Con (Ngay dưới Khách/Bếp T6)',
-            shortFunc: 'Con 1: 16,4 m² + WC1 3,6 m² · Con 2: 13,8 m² + WC2 4,0 m²',
+            shortFunc: 'Con 1: 16,0 m² + WC1 3,4 m² · Con 2: 13,5 m² + WC2 3,9 m²',
             shortNote: 'Ngay dưới T6 · 2 WC khép kín',
             tag: 'bedroom',
             summary: 'Các con chạy lên T6 ăn/chơi/sinh hoạt chung chỉ 1 nhịp thang bộ. Mỗi con 1 phòng ngủ độc lập + 1 WC khép kín thoáng ra giếng trời.',
             rooms: [
               ...coreRooms(false, false, 'Kho đồ'),
-              { x: 4.92, y: 0.22, w: 3.88, h: 3.56, zone: 'bedroom', name: 'Phòng ngủ Con 2', sub: '3,88 × 3,56 m', area: '13,8 m²', kind: 'bed', bedSide: 'left', detail: 'Cửa sổ lớn mở thẳng ra giếng trời 2,6×1,2m. Giường 1,4–1,6m, bàn học, tủ áo.' },
-              { x: 4.92, y: 3.78, w: 6.48, h: 1.00, zone: 'core', name: 'Hành lang chung', sub: 'rộng 1,0m', area: '6,5 m²', detail: 'Dẫn vào Con 2 và Con 1.' },
+              { x: 4.92, y: 0.22, w: 3.80, h: 3.56, zone: 'bedroom', name: 'Phòng ngủ Con 2', sub: '3,80 × 3,56 m', area: '13,5 m²', kind: 'bed', bedSide: 'left', detail: 'Cửa sổ lớn mở thẳng ra giếng trời 2,8×1,4m. Giường 1,4–1,6m, bàn học, tủ áo.' },
+              { x: 4.92, y: 3.78, w: 6.60, h: 1.00, zone: 'core', name: 'Hành lang chung', sub: 'rộng 1,0m', area: '6,5 m²', detail: 'Dẫn vào Con 2 và Con 1.' },
               atrium,
-              { x: 8.80, y: 1.42, w: 1.70, h: 2.36, zone: 'bath', name: 'WC 2', sub: '1,7×2,36', area: '4,0 m²', detail: 'WC khép kín của Con 2, mở cửa sổ ra giếng trời.' },
-              { x: 10.50, y: 1.42, w: 0.90, h: 2.36, zone: 'core', name: 'Tủ đồ', sub: '0,9m', area: '2,1 m²', vertical: true, detail: 'Kho chăn ga/đồ chơi âm tường mở ra hành lang.' },
-              { x: 11.40, y: 0.22, w: 1.80, h: 2.00, zone: 'bath', name: 'WC 1', sub: '1,8×2,0', area: '3,6 m²', detail: 'WC khép kín của Con 1, mở cửa sổ trực tiếp ra giếng trời.' },
-              { x: 11.40, y: 2.22, w: 1.80, h: 2.56, zone: 'bedroom', name: '', sub: '', area: '', hideList: true },
-              { x: 13.20, y: 0.22, w: 2.58, h: 4.56, zone: 'bedroom', name: 'Phòng ngủ Con 1', sub: 'chữ L · ~16,4 m²', area: '16,4 m²', kind: 'bed', detail: 'Gồm góc tủ áo 1,8×2,56m, cửa kính lớn nhìn ban công ĐB 1,0m.' },
+              { x: 8.72, y: 1.62, w: 1.80, h: 2.16, zone: 'bath', name: 'WC 2', sub: '1,7×2,36', area: '3,9 m²', detail: 'WC khép kín của Con 2, mở cửa sổ ra giếng trời.' },
+              { x: 10.52, y: 1.62, w: 1.00, h: 2.16, zone: 'core', name: 'Tủ đồ', sub: '0,9m', area: '2,1 m²', vertical: true, detail: 'Kho chăn ga/đồ chơi âm tường mở ra hành lang.' },
+              { x: 11.52, y: 0.22, w: 1.80, h: 1.90, zone: 'bath', name: 'WC 1', sub: '1,8×2,0', area: '3,4 m²', detail: 'WC khép kín của Con 1, mở cửa sổ trực tiếp ra giếng trời.' },
+              { x: 11.52, y: 2.12, w: 1.80, h: 2.66, zone: 'bedroom', name: '', sub: '', area: '', hideList: true },
+              { x: 13.32, y: 0.22, w: 2.46, h: 4.56, zone: 'bedroom', name: 'Phòng ngủ Con 1', sub: 'chữ L · ~16,0 m²', area: '16,0 m²', kind: 'bed', detail: 'Gồm góc tủ áo 1,8×2,56m, cửa kính lớn nhìn ban công ĐB 1,0m.' },
               balcony
             ],
             fireLines: [],
@@ -335,36 +335,36 @@
         case 'T6':
           return {
             title: 'Tầng 6 · Khách – SHC – Bếp – Ăn (Penthouse)',
-            shortFunc: 'Khách/SHC 20 m² (ĐB) + Ăn 8,7 m² + Bếp 17,7 m² + WC 3 m²',
+            shortFunc: 'Khách/SHC 19,4 m² (ĐB) + Ăn 8,9 m² + Bếp 17,3 m² + WC 3 m²',
             shortNote: 'Reverse Living · Không ám mùi tầng ngủ',
             tag: 'living',
             summary: 'Đưa bếp & khách lên tầng cao nhất: không ám mùi lên tầng ngủ, yên tĩnh & tầm nhìn thoáng nhất nhà.',
             rooms: [
               ...coreRooms(false, false, 'WC chung'),
-              { x: 4.92, y: 0.22, w: 3.88, h: 4.56, zone: 'living', name: 'Bếp + Đảo bếp', sub: '3,88 × 4,56 m', area: '17,7 m²', detail: 'Bếp chữ L + đảo bếp, đủ máy rửa bát 600mm, tủ lạnh side-by-side. Ống hút mùi đẩy thẳng ra mặt sau.' },
+              { x: 4.92, y: 0.22, w: 3.80, h: 4.56, zone: 'living', name: 'Bếp + Đảo bếp', sub: '3,80 × 4,56 m', area: '17,3 m²', detail: 'Bếp chữ L + đảo bếp, đủ máy rửa bát 600mm, tủ lạnh side-by-side. Ống hút mùi đẩy thẳng ra mặt sau.' },
               atrium,
-              { x: 8.80, y: 1.42, w: 2.60, h: 3.36, zone: 'living', name: 'Khu Ăn', sub: '6–8 ghế', area: '8,7 m²', detail: 'Bàn ăn gia đình 3 thế hệ ngay cạnh giếng trời ngập sáng, liên thông phòng khách.' },
-              { x: 11.40, y: 0.22, w: 4.38, h: 4.56, zone: 'living', name: 'Phòng Khách / SHC', sub: '4,38 × 4,56 m · ĐB', area: '20,0 m²', detail: 'Sofa chữ L lớn, kệ TV, mở cửa lùa kính lớn ra ban công ĐB 1,0m.' },
+              { x: 8.72, y: 1.62, w: 2.80, h: 3.16, zone: 'living', name: 'Khu Ăn', sub: '6–8 ghế', area: '8,9 m²', detail: 'Bàn ăn gia đình 3 thế hệ ngay cạnh giếng trời ngập sáng, liên thông phòng khách.' },
+              { x: 11.52, y: 0.22, w: 4.26, h: 4.56, zone: 'living', name: 'Phòng Khách / SHC', sub: '4,26 × 4,56 m · ĐB', area: '19,4 m²', detail: 'Sofa chữ L lớn, kệ TV, mở cửa lùa kính lớn ra ban công ĐB 1,0m.' },
               balcony
             ],
             fireLines: [],
-            notes: [rent3 ? 'Khu Khách T6 kiêm Phòng Sinh Hoạt Chung (~20 m² liên thông khu ăn ~8,7 m²).' : 'Khi chỉ thuê T1+Lửng, gia đình có thêm cả Phòng SHC riêng ở T2 & Thư viện/SHC ở T3.']
+            notes: [rent3 ? 'Khu Khách T6 kiêm Phòng Sinh Hoạt Chung (~19,4 m² liên thông khu ăn ~8,9 m²).' : 'Khi chỉ thuê T1+Lửng, gia đình có thêm cả Phòng SHC riêng ở T2 & Thư viện/SHC ở T3.']
           };
         case 'TUM':
           return {
             title: 'Tầng Tum · Phòng thờ + Giặt phơi + Sân thượng',
-            shortFunc: 'Phòng thờ 11,8 m² + Giặt phơi 7,4 m² + Sân thượng ĐB ~25,7 m²',
+            shortFunc: 'Phòng thờ 11,3 m² + Giặt phơi 7,4 m² + Sân thượng ĐB ~25,1 m²',
             shortNote: 'Mái cứng ~24 m² (≤ 30% sàn mái)',
             tag: 'outdoor',
             summary: 'Mái cứng giữ gọn ~24 m² (≤ 30% sàn mái 80 m² theo QCVN 03:2022/BXD). Sân thượng trước hướng Đông Bắc mát chiều.',
             rooms: [
               ...coreRooms(false, true),
-              { x: 4.92, y: 0.22, w: 2.58, h: 4.56, zone: 'work', name: 'Phòng thờ', sub: 'mái che · 2,58×4,56m', area: '11,8 m²', detail: 'Bàn thờ tựa trục 4,92m, quay chính hướng Đông Bắc (Sinh Khí nếu theo Cung Khôn).' },
-              { x: 7.50, y: 0.22, w: 1.30, h: 1.20, zone: 'outdoor', name: '', sub: '', area: '', hideList: true },
-              { x: 8.80, y: 0.22, w: 2.60, h: 1.20, zone: 'void', name: 'Mái giếng', sub: 'kính+chớp', area: '3,1 m²', hideList: true },
-              { x: 7.50, y: 1.42, w: 3.90, h: 1.90, zone: 'outdoor', name: 'Giặt phơi', sub: 'mái kính lam', area: '7,4 m²', detail: 'Tủ máy giặt + sấy bơm nhiệt chống ẩm, bồn rửa tay, giàn phơi dưới mái kính/lam nhôm di động.' },
-              { x: 7.50, y: 3.32, w: 3.90, h: 1.46, zone: 'outdoor', name: 'Sân nối', sub: '', area: '5,7 m²', hideList: true },
-              { x: 11.40, y: 0.22, w: 4.38, h: 4.56, zone: 'outdoor', name: 'Sân thượng / Vườn trà', sub: '4,38 × 4,56 m · ĐB', area: '20,0 m²', detail: 'Mát mẻ buổi chiều, bàn trà/BBQ cuối tuần, vườn rau sạch & giàn hoa.' }
+              { x: 4.92, y: 0.22, w: 2.48, h: 4.56, zone: 'work', name: 'Phòng thờ', sub: 'mái che · 2,58×4,56m', area: '11,3 m²', detail: 'Bàn thờ tựa trục 4,92m, quay chính hướng Đông Bắc (Sinh Khí nếu theo Cung Khôn).' },
+              { x: 7.40, y: 0.22, w: 1.32, h: 1.40, zone: 'outdoor', name: '', sub: '', area: '', hideList: true },
+              { x: 8.72, y: 0.22, w: 2.80, h: 1.40, zone: 'void', name: 'Mái giếng', sub: 'kính+chớp', area: '3,9 m²', hideList: true },
+              { x: 7.40, y: 1.62, w: 4.12, h: 1.78, zone: 'outdoor', name: 'Giặt phơi', sub: 'mái kính lam', area: '7,4 m²', detail: 'Tủ máy giặt + sấy bơm nhiệt chống ẩm, bồn rửa tay, giàn phơi dưới mái kính/lam nhôm di động.' },
+              { x: 7.40, y: 3.40, w: 4.12, h: 1.38, zone: 'outdoor', name: 'Sân nối', sub: '', area: '5,7 m²', hideList: true },
+              { x: 11.52, y: 0.22, w: 4.26, h: 4.56, zone: 'outdoor', name: 'Sân thượng / Vườn trà', sub: '4,26 × 4,56 m · ĐB', area: '19,4 m²', detail: 'Mát mẻ buổi chiều, bàn trà/BBQ cuối tuần, vườn rau sạch & giàn hoa.' }
             ],
             fireLines: [],
             notes: ['Tổng mái cứng: buồng thang (~12,5 m²) + phòng thờ (~11,5 m²) ≈ 24 m² (≤ 30%).', 'Trên mái tum đặt bồn nước inox, dàn nóng ĐH (nếu đi trục VRV/Multi) và giàn Solar PV.']
