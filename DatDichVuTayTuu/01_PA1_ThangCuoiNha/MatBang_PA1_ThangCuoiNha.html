@@ -161,9 +161,9 @@
     const PLAN_META = { id: 'pa1', t1ExitY: 2.35 };
     function coreRooms(isT1, isTum, wcLabel) {
       const rooms = [
-        { x: 0.22, y: 2.82, w: 3.40, h: 1.96, zone: 'core', name: 'Thang bộ', sub: '2 vế 0,94m', area: '6,7 m²', kind: 'stair-u', detail: 'Thang bộ chữ U (19 bậc, cao ~16,3cm), chiếu nghỉ mở cửa sổ ra ngõ cứu hỏa; vách kính cường lực khung đồng kịch trần ngăn hành lang sau (có gờ chân 15cm), lam dọc gỗ óc chó khe hở ~7,8cm an toàn trẻ em, tay vịn đồng 2 bên và lan can nan dọc 1,05m chắn cửa sổ Tây Nam.' },
+        { x: 0.22, y: 2.82, w: 3.40, h: 1.96, zone: 'core', name: 'Thang bộ', sub: '2 vế 0,94m', area: '6,7 m²', kind: 'stair-u', detail: 'Thang bộ chữ U (19 bậc, cao ~16,3cm); mặt sau TN tường gạch đặc 220mm mở cửa sổ chiếu nghỉ 1,4×1,2m (1,68m² ≥ 1,2m² QCVN 06, bệ tường đặc +1,05m, T1 xây đặc chống trộm); trong nhà có vách kính cường lực khung đồng kịch trần ngăn hành lang sau (gờ chân 15cm), lam dọc gỗ óc chó khe hở ~7,8cm an toàn trẻ em và tay vịn đồng liên tục 2 bên.' },
         { x: 2.02, y: 0.22, w: 1.60, h: 1.65, zone: 'core', name: 'Thang máy', sub: '450 kg', area: '2,6 m²', kind: 'elev', detail: 'Thang máy không phòng máy (MRL) 450kg, cửa mở 750–800mm quay thẳng ra sảnh — vừa xe lăn cho Mẹ.' },
-        { x: 0.22, y: 1.87, w: 3.40, h: 0.95, zone: 'core', name: isT1 ? '← Lối thoát hiểm' : 'Hành lang sau', sub: 'rộng 0,95m', area: '3,2 m²', detail: isT1 ? 'Chạy thẳng từ sảnh thang ra cửa thoát hiểm ngõ cứu hỏa Tây Nam.' : 'Dẫn vào WC sau và cửa sổ/ô thoát hiểm ra ngõ cứu hỏa Tây Nam.' },
+        { x: 0.22, y: 1.87, w: 3.40, h: 0.95, zone: 'core', name: isT1 ? '← Lối thoát hiểm' : 'Hành lang sau', sub: 'rộng 0,95m', area: '3,2 m²', detail: isT1 ? 'Chạy thẳng từ sảnh thang ra cửa thép thoát hiểm EI60 (0,95×2,2m) ngõ cứu hỏa Tây Nam.' : 'Dẫn vào WC sau; mặt sau TN tường gạch đặc 220mm xây cao +1,05m, mở cửa sổ thoát hiểm/thông gió 0,85×1,1m ra ngõ cứu hỏa (PA B).' },
         { x: 3.62, y: 0.22, w: 1.30, h: 4.56, zone: 'core', name: 'Sảnh thang', sub: '1,30m', area: '5,9 m²', vertical: true, detail: 'Sảnh chờ rộng 1,30m, xe lăn đẩy thẳng vào thang máy. Đóng cửa kính EI60 tại trục 4,92m cho tầng thuê.' }
       ];
       rooms.push(isTum
@@ -499,7 +499,12 @@
         out += '<line x1="' + (ox + fl.x1 * S) + '" y1="' + (oy + fl.y1 * S) + '" x2="' + (ox + fl.x2 * S) + '" y2="' + (oy + fl.y2 * S) + '" stroke="var(--error)" stroke-width="3" stroke-dasharray="7 4" />';
       }
 
-      if (floorId === 'T1') {
+      // Rear SW punched windows in solid 220mm brick wall (Plan B)
+      out += '<line x1="' + ox + '" y1="' + (oy + 0.55 * S) + '" x2="' + ox + '" y2="' + (oy + 1.55 * S) + '" stroke="#0284c7" stroke-width="5" />';
+      if (floorId !== 'T1') {
+        out += '<line x1="' + ox + '" y1="' + (oy + 1.92 * S) + '" x2="' + ox + '" y2="' + (oy + 2.77 * S) + '" stroke="#0284c7" stroke-width="5" />';
+        out += '<line x1="' + ox + '" y1="' + (oy + 3.10 * S) + '" x2="' + ox + '" y2="' + (oy + 4.50 * S) + '" stroke="#0284c7" stroke-width="5" />';
+      } else {
         const ey = oy + PLAN_META.t1ExitY * S;
         out += '<circle cx="' + ox + '" cy="' + ey + '" r="6" fill="var(--error)" />';
       }

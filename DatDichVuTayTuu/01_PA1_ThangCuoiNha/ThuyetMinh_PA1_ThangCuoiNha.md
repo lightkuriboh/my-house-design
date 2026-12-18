@@ -18,14 +18,14 @@ Mỗi bộ gồm **1 file `.dxf` chuẩn AC1009/R12 (đơn vị mm, 50 layer ph�
 ## 2. Thông số lô đất & quyết định thiết kế đã chốt
 - **Lô đất:** `5,0 × 16,0 m = 80,0 m²` (xây hết đất, tường bao `220 mm` → lọt lòng `4,56 × 15,56 m`).
 - **Mặt trước (Đông Bắc):** Vỉa hè `2 m` + đường `4 m` + đường `4 m` ngược chiều + vỉa hè `2 m` (lộ giới `12 m`). Ban công hở T2–T6 đua **`1,0 m`** *(tạm tính, kiểm tra lại GPXD 1/500 ô DV cụ thể)*.
-- **Mặt sau (Tây Nam):** Ngõ cứu hỏa tiêu chuẩn (`~3,5 m`, không đua ban công).
+- **Mặt sau (Tây Nam):** Ngõ cứu hỏa tiêu chuẩn (`~3,5 m`, không đua ban công). Áp dụng **PA B — tường gạch đặc `220 mm` sơn chống thấm đàn hồi + cửa sổ mở** (thay cho vách kính kịch trần & lam ngoài để chống nắng chiều Tây Nam, tăng an ninh/PCCC và tiết kiệm `~110–158 triệu`, hoặc `~100–150 triệu` nếu nâng cấp kính hộp Low-E).
 - **Quy mô & chiều cao:** `6 tầng + 1 tầng lửng + 1 tum` — cao mái Tum **`24,00 m`** (chóp kính giếng trời **`+24,55 m`**).
   - `T1 ±0,00 (3,3m)` · `Lửng +3,30 (2,6m)` · `T2 +5,90 (3,1m)` · `T3 +9,00 (3,1m)` · `T4 +12,10 (3,1m)` · `T5 +15,20 (3,1m)` · `T6 +18,30 (3,2m)` · `Tum +21,50 (2,5m)`.
 - **Hệ số sử dụng đất (FAR):** `538,2 / 80 =` **`6,73 lần`** *(≤ 7,0 theo QCVN 01:2021/BXD)*. Lửng `~50 m²` (`62,5% ≤ 65%`), mái cứng Tum `~23,8 m²` (`29,8% ≤ 30%`).
 - **Giải pháp tối đa ánh sáng tự nhiên:**
   - **Giếng trời nới rộng `2,80 × 1,40 m = 3,92 m²`** (+26% so với `2,6×1,2m`), bắt đầu từ sàn `T3` thẳng lên mái Tum, tường sơn trắng phản xạ `>90%`, mái kính dán cường lực `13,52 mm` nâng cao `+550 mm` có chớp gió 4 phía.
   - **Mặt tiền Đông Bắc:** Kính hộp **Low-E 24 mm** (`6+12Ar+6`, trung tính ấm, `VLT ≥ 68%`) kịch trần, thông tầng `5,9 m` tại T1+Lửng, lan can ban công **kính cường lực 12 mm không khung**.
-  - **Mặt sau Tây Nam & lõi thang:** **Thang máy kính** MRL 450 kg, vách kính thang bộ + hành lang sau `0,95 m` lắp kính Low-E kèm **lam nhôm ngang chắn nắng chiều**.
+  - **Mặt sau Tây Nam & lõi thang (PA B):** **Thang máy kính** MRL 450 kg; mặt sau tường gạch `220 mm` (T1 dưới chiếu nghỉ xây đặc chống trộm, bệ cửa đặc `+1,05 m`) mở **7 cửa sổ chiếu nghỉ thang bộ `1,40 × 1,20 m`** (`1,68 m² ≥ 1,2 m²/tầng` theo Mục 3.4.8 `QCVN 06:2022/BXD`), **1 cửa sổ đỉnh thang `1,40 × 0,90 m`**, **7 cửa sổ hành lang sau `0,85 × 1,10 m`** (`Lửng–Tum`, thoát hiểm/thông gió) và **8 cửa sổ WC kính mờ `1,00 × 1,00 m`** (bệ `+1,35 m`, Tum cao `0,90 m`); khung nhôm Xingfa 55 + kính dán an toàn `8,38 mm` *(khuyến nghị nâng cấp kính hộp Low-E)*. Bên trong có **vách kính cường lực khung đồng kịch trần** ngăn buồng thang với hành lang sau (gờ chân `15 cm`), **20 lam dọc gỗ óc chó** (khe hở `~7,8 cm` an toàn trẻ em) và tay vịn đồng liên tục 2 bên.
   - **Vách kính nội bộ:** Cửa kính kịch trần rộng `1,40 m` từ phòng Mẹ (T3), phòng Làm việc (T3), Master Bath & Master (T4), Con 2 & WC1 (T5) mở thẳng vào giếng trời; ô kính trên cao dọc hành lang T3/T5.
 
 ## 3. Lưới trục kết cấu (dùng chung cho cả 4 file DXF)
