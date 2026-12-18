@@ -306,6 +306,8 @@
         <label class="chk"><input id="nbrOpp" type="checkbox" checked /><span>Đối diện đường</span></label>
         <label class="chk"><input id="nbrBack" type="checkbox" /><span>Sau ngõ cứu hỏa</span></label>
         <button id="btnToggleAllNbr" class="btn-outline" type="button" style="padding:2px 7px">Tắt hết</button>
+        <span class="muted" style="margin-left:6px">|</span>
+        <label class="chk"><input id="allDoorsOpen" type="checkbox" /><span>Mở hết cửa trong / PCCC</span></label>
       </div>
     </div>
 
@@ -1248,7 +1250,6 @@
     op.box(0, lv.y - thick, 0.55, 0.22, lv.y + 0.06, 4.60, C_BRONZE, 5);
     if (lv.id === 'T1') {
       // Interactive red EI60 exit door is rendered in rebuildDynamic()
-      op.box(0.18, 2.30, 2.12, 0.22, 2.48, 2.58, C_EXIT, 10); // glowing EXIT sign above exterior door
       op.box(0, 2.24, 1.87, 0.22, 3.3, 2.82, C_EXT, 1);
     } else {
       gls.glassX(0.11, lv.y + 0.15, 1.87, lv.y + lv.h - 0.15, 2.82, C_GLASS);
@@ -1383,9 +1384,10 @@
   op.box(4.92, 2.7, 3.58, 15.88, 3.2, 3.69, C_WALL, 1);
   op.box(4.92, 1.0, 3.58, 6.0, 2.7, 3.69, C_WALL, 1);
   op.box(14.5, 1.0, 3.58, 15.88, 2.7, 3.69, C_WALL, 1);
-  op.box(4.88, 0, 0.22, 4.96, 3.2, 2.74, C_WALL, 1); // T1 back wall (EI60 door 2.74..3.52)
-  op.box(4.88, 2.20, 2.74, 4.96, 3.2, 3.58, C_WALL, 1);
-  op.box(4.96, 2.26, 2.94, 5.01, 2.42, 3.34, C_EXIT, 10); // EXIT sign inside shop above EI60 door
+  op.box(4.86, 0, 0.22, 4.96, 3.2, 2.74, C_WALL, 1); // T1 back wall (EI60 shop door 2.74..3.52)
+  op.box(4.86, 2.20, 2.74, 4.96, 3.2, 3.72, C_WALL, 1);
+  op.box(4.86, 0, 3.52, 4.96, 3.2, 3.72, C_WALL, 1);
+  op.box(4.86, 2.20, 3.72, 4.96, 3.2, 4.78, C_WALL, 1); // header above T1 corridor -> lobby EI60 door
   gls.glassZ(3.63, 6.0, 1.0, 14.5, 2.7, C_GLASS_C);
   // Fluted walnut & marble reception counter + glowing plinth
   op.box(13.2, 0.06, 0.65, 13.95, 0.96, 2.75, C_WALNUT, 15);
@@ -1428,7 +1430,8 @@
   // LUNG: Acoustic glass + 6 desks + credenza
   gls.glassX(9.77, 3.3, 0.22, 5.78, 4.78, C_GLASS_C);
   op.box(9.74, 4.33, 0.22, 9.80, 4.37, 4.78, C_BRASS, 17);
-  op.box(4.88, 3.3, 0.22, 4.96, 5.78, 3.7, C_WALL, 1);
+  op.box(4.86, 3.3, 0.22, 4.96, 5.78, 3.72, C_WALL, 1);
+  op.box(4.86, 5.42, 3.72, 4.96, 5.78, 4.78, C_WALL, 1); // header above Lửng EI60 back door
   for (let i = 0; i < 3; i++) {
     addDesk(5.8 + i*1.25, 3.3, 1.15, 6.95 + i*1.25, 1.80, 1, 'Z');
     addOfficeChair(6.37 + i*1.25, 3.3, 2.08, 0, -1);
@@ -1439,7 +1442,10 @@
   addLight(7.3, 5.72, 2.4, 6.0, 3.3, 5.9, true);
 
   // T2: Modern Open Office (12 workstations + Pantry)
-  gls.glassX(4.92, 5.9, 0.22, 8.85, 3.6, C_GLASS_C);
+  gls.glassX(4.91, 5.9, 0.22, 8.88, 3.64, C_GLASS_C);
+  for (const mz of [0.24, 1.38, 2.50, 3.62]) op.box(4.88, 5.9, mz-0.025, 4.95, 8.88, mz+0.025, C_BRONZE, 5);
+  op.box(4.88, 8.83, 0.22, 4.95, 8.88, 3.64, C_BRONZE, 5);
+  op.box(4.86, 8.10, 3.64, 4.96, 8.88, 4.78, C_WALL, 1); // header above T2 EI60 back door
   op.box(5.05, 5.9, 0.24, 6.75, 6.76, 0.88, C_WHITE, 11);
   op.box(5.05, 6.76, 0.24, 6.75, 6.80, 0.88, C_MARBLE, 16);
   op.box(5.05, 7.45, 0.24, 6.75, 8.20, 0.60, C_WOOD, 4); // upper pantry cabinet
@@ -1459,15 +1465,19 @@
   addPotPlant(15.2, 5.9, 4.35, 1.4, 0.22);
   addLight(10.8, 8.1, 2.4, 8.5, 5.9, 9.0, false);
 
-  // T3: Mom's Bedroom + Mom's Bath + Main Study + Atrium Tree
+  // T3: Mom's Bedroom + Mom's Bath + Main Study + Atrium Tree (full solid wall sealing lobby X=4.92!)
+  op.box(4.86, 9.0, 0.22, 4.96, 11.98, 3.78, C_WALL, 1); // solid wall behind Mom's room
+  op.box(4.86, 11.20, 3.78, 4.96, 11.98, 4.78, C_WALL, 1); // header above T3 back EI60 door
   op.box(4.92, 9.0, 3.73, 5.55, 11.2, 3.83, C_WALL, 1);
   op.box(6.50, 9.0, 3.73, 11.52, 11.2, 3.83, C_WALL, 1);
-  gls.glassZ(3.78, 4.92, 11.2, 11.52, 11.98, C_GLASS_C); // Clerestory daylight band
+  gls.glassZ(3.78, 4.92, 11.2, 11.52, 11.98, C_GLASS_F); // Frosted clerestory daylight band (private!)
   op.box(8.67, 9.0, 1.62, 8.77, 11.98, 2.22, C_WALL, 1);
   op.box(8.67, 9.0, 3.08, 8.77, 11.98, 3.78, C_WALL, 1);
+  op.box(8.67, 11.20, 2.22, 8.77, 11.98, 3.08, C_WALL, 1); // Mom's bath door header
   op.box(11.47, 9.0, 1.62, 11.57, 11.98, 3.78, C_WALL, 1);
+  op.box(11.47, 11.20, 3.78, 11.57, 11.98, 4.78, C_WALL, 1); // Study door header
   // Mom's room
-  op.box(4.92, 9.0, 0.26, 4.97, 11.9, 2.85, C_WALNUT, 15); // fluted accent wall
+  op.box(4.96, 9.0, 0.26, 4.995, 11.9, 2.85, C_WALNUT, 15); // fluted accent wall (flush inside solid wall)
   op.box(5.00, 9.005, 0.45, 7.65, 9.018, 2.75, C_RUG, 13);
   addBed(5.08, 9.0, 0.72, 7.05, 2.32, 'left', C_TERRA);
   op.box(5.04, 9.0, 0.30, 5.48, 9.48, 0.66, C_WOOD, 4); // nightstand
@@ -1593,14 +1603,10 @@
   op.box(12.08, 9.42, 0.94, 12.82, 9.48, 1.28, C_DARK, 13); // piano bench seat
   for (const [bx, bz] of [[12.14,1.00],[12.76,1.00],[12.14,1.22],[12.76,1.22]]) op.cyl(bx, bz, 9.0, 9.42, 0.02, C_DARK, 5, 6);
   addArt(11.96, 10.45, 0.23, 12.94, 11.35, 0.27, C_SLATE);
-  // Reading sofa + rug + warm floor lamp
-  op.box(12.08, 9.005, 3.30, 13.78, 9.018, 4.65, C_RUG, 13);
-  op.box(12.15, 9.0, 3.96, 13.65, 9.42, 4.70, C_SOFA, 13);
-  op.box(12.15, 9.42, 4.48, 13.65, 9.88, 4.70, C_SOFA, 13);
-  op.box(12.35, 9.42, 4.26, 12.72, 9.74, 4.44, C_TERRA, 13); // throw pillow
-  op.box(13.08, 9.42, 4.26, 13.45, 9.74, 4.44, C_SLATE, 13);
-  op.cyl(13.88, 4.38, 9.0, 10.48, 0.016, C_BRASS, 17, 6); // floor lamp
-  op.sphere(13.88, 10.52, 4.38, 0.14, 0.12, 0.14, C_LED, 10, 10, 6);
+  // Open entry walkway (removed sofa that blocked the doorway at X=11.52, Z=3.78..4.78!) + art & floor lamp
+  addArt(12.25, 10.45, 4.73, 13.30, 11.35, 4.77, C_TERRA);
+  op.cyl(13.86, 4.46, 9.0, 10.48, 0.016, C_BRASS, 17, 6); // corner floor lamp
+  op.sphere(13.86, 10.52, 4.46, 0.14, 0.12, 0.14, C_LED, 10, 10, 6);
   addPotPlant(13.86, 9.0, 0.50, 1.35, 0.20);
   // Atrium tall multi-trunk tree on T3 reaching into T4/T5!
   op.box(8.84, 9.0, 0.34, 11.38, 9.48, 1.48, C_WALNUT, 15);
@@ -1615,12 +1621,23 @@
   addLight(10.1, 11.9, 2.7, 4.2, 9.0, 12.1, true);
   addLight(13.6, 11.9, 2.4, 6.4, 9.0, 12.1, true);
 
-  // T4: Master Suite (Spa Bath + Glass WIC + Master King)
+  // T4: Master Suite (Spa Bath + Glass WIC + Master King — full solid lobby wall + frosted bath privacy!)
+  op.box(4.86, 12.1, 0.22, 4.96, 15.08, 3.52, C_WALL, 1); // solid wall sealing Master Bath from elevator!
+  op.box(4.86, 12.1, 4.54, 4.96, 15.08, 4.78, C_WALL, 1); // right door stub
+  op.box(4.86, 14.30, 3.52, 4.96, 15.08, 4.54, C_WALL, 1); // header above T4 back EI60 door
   op.box(4.92, 12.1, 3.43, 8.72, 15.08, 3.53, C_WALL, 1);
-  gls.glassX(8.72, 12.1, 1.62, 15.08, 2.15, C_GLASS_C);
-  gls.glassX(8.72, 12.1, 2.95, 15.08, 3.48, C_GLASS_C);
+  // Master Bath <-> WIC frosted privacy glass wall + bronze mullions + door header (door 2.15..2.95)
+  gls.glassX(8.72, 12.1, 1.62, 14.30, 2.15, C_GLASS_F);
+  gls.glassX(8.72, 12.1, 2.95, 14.30, 3.48, C_GLASS_F);
+  gls.glassX(8.72, 14.30, 1.62, 15.08, 3.48, C_GLASS_C); // clear high daylight transom
+  for (const mz of [1.63, 2.15, 2.95, 3.46]) op.box(8.69, 12.1, mz-0.025, 8.75, 15.08, mz+0.025, C_BRONZE, 5);
+  op.box(8.69, 14.28, 1.62, 8.75, 14.34, 3.48, C_BRONZE, 5);
+  // WIC <-> Master Bedroom partition: solid side stubs + frosted fixed panel 2.25..3.18 + door 3.20..4.16
   op.box(11.47, 12.1, 1.62, 11.57, 15.08, 2.25, C_WALL, 1);
   op.box(11.47, 12.1, 4.18, 11.57, 15.08, 4.78, C_WALL, 1);
+  gls.glassX(11.52, 12.1, 2.25, 14.30, 3.18, C_GLASS_F);
+  for (const mz of [2.25, 3.18, 4.18]) op.box(11.49, 12.1, mz-0.025, 11.55, 15.08, mz+0.025, C_BRONZE, 5);
+  op.box(11.47, 14.30, 2.25, 11.57, 15.08, 4.18, C_WALL, 1); // header above WIC/Master opening
   // Master Bath
   addBathtub(6.78, 12.1, 0.42, 8.55, 1.28, 0.58, false);
   addPendant(7.65, 0.85, 15.05, 13.85, 0.14);
@@ -1628,7 +1645,7 @@
   op.cyl(5.55, 0.30, 13.05, 14.38, 0.016, C_BRASS, 17, 6); // shower riser pipe
   op.box(5.53, 14.36, 0.30, 5.57, 14.39, 0.82, C_BRASS, 17);
   op.cyl(5.55, 0.82, 14.35, 14.40, 0.18, C_BRASS, 17, 12);
-  op.box(4.94, 13.15, 0.56, 5.00, 13.50, 1.08, C_MARBLE, 16); // shower shampoo niche
+  op.box(4.96, 13.15, 0.56, 5.01, 13.50, 1.08, C_MARBLE, 16); // shower shampoo niche
   // Toilet placed flush against Z=3.43 wall with frosted privacy half-screen (was floating!)
   addToilet(5.45, 12.1, 3.12, -1);
   gls.glassX(5.96, 12.1, 2.55, 14.25, 3.42, C_GLASS_F);
@@ -1665,16 +1682,21 @@
   addLight(10.1, 15.0, 3.1, 4.5, 12.1, 15.2, true);
   addLight(13.6, 15.0, 2.4, 6.4, 12.1, 15.2, true);
 
-  // T5: 2 Kids Rooms (sage & slate)
+  // T5: 2 Kids Rooms (sage & slate — full solid wall sealing lobby X=4.92 + door headers!)
+  op.box(4.86, 15.2, 0.22, 4.96, 18.18, 3.78, C_WALL, 1); // solid wall behind Con 2!
+  op.box(4.86, 17.40, 3.78, 4.96, 18.18, 4.78, C_WALL, 1); // header above T5 back EI60 door
   op.box(4.92, 15.2, 3.73, 5.55, 17.4, 3.83, C_WALL, 1);
   op.box(6.50, 15.2, 3.73, 11.52, 17.4, 3.83, C_WALL, 1);
-  gls.glassZ(3.78, 4.92, 17.4, 11.52, 18.18, C_GLASS_C);
+  gls.glassZ(3.78, 4.92, 17.4, 11.52, 18.18, C_GLASS_F); // frosted clerestory (private!)
   op.box(8.67, 15.2, 1.62, 8.77, 18.18, 2.25, C_WALL, 1);
   op.box(8.67, 15.2, 3.00, 8.77, 18.18, 3.78, C_WALL, 1);
+  op.box(8.67, 17.40, 2.25, 8.77, 18.18, 3.00, C_WALL, 1); // WC2 door header
   op.box(10.47, 15.2, 1.62, 10.57, 18.18, 3.78, C_WALL, 1);
   op.box(11.47, 15.2, 1.62, 11.57, 18.18, 3.78, C_WALL, 1);
+  op.box(11.47, 17.40, 3.78, 11.57, 18.18, 4.78, C_WALL, 1); // Con 1 door header
   op.box(13.27, 15.2, 0.22, 13.37, 18.18, 2.12, C_WALL, 1);
   op.box(11.52, 15.2, 2.07, 12.48, 18.18, 2.17, C_WALL, 1);
+  op.box(12.48, 17.40, 2.07, 13.37, 18.18, 2.17, C_WALL, 1); // WC1 door header
   // Con 2 (desk rotated along atrium glass X=8.72 for daylight & open center floor!)
   op.box(5.05, 15.205, 0.42, 7.60, 15.216, 2.35, C_RUG, 13);
   addBed(5.06, 15.2, 0.50, 7.05, 1.98, 'left', C_SLATE);
@@ -1682,7 +1704,7 @@
   addDesk(8.02, 15.2, 0.42, 8.60, 1.82, 1, 'X');
   addOfficeChair(7.68, 15.2, 1.12, 1, 0);
   op.box(6.70, 15.2, 3.12, 8.45, 17.7, 3.70, C_WOOD, 4);
-  addArt(4.93, 16.55, 0.85, 4.97, 17.35, 1.65, C_SLATE);
+  addArt(4.96, 16.55, 0.85, 4.995, 17.35, 1.65, C_SLATE);
   // Con 1 (nightstand + rug + full ensuite WC1!)
   op.box(13.45, 15.205, 0.38, 15.60, 15.216, 2.35, C_RUG, 13);
   addBed(13.48, 15.2, 0.45, 15.45, 1.92, 'left', C_SAGE);
@@ -1714,7 +1736,12 @@
   addLight(6.8, 18.1, 1.9, 5.5, 15.2, 18.3, true);
   addLight(14.1, 18.1, 2.8, 5.8, 15.2, 18.3, true);
 
-  // T6: Penthouse Kitchen + Dining + Living!
+  // T6: Penthouse Kitchen + Dining + Living! (solid wall behind L-kitchen + framed clear acoustic glass!)
+  op.box(4.86, 18.3, 0.22, 4.96, 21.38, 2.70, C_WALL, 1); // solid wall sealing kitchen from elevator
+  gls.glassX(4.91, 18.3, 2.70, 21.38, 3.76, C_GLASS_C); // clear acoustic glass keeping T6 airy
+  for (const mz of [2.70, 3.76]) op.box(4.88, 18.3, mz-0.025, 4.95, 21.38, mz+0.025, C_BRONZE, 5);
+  op.box(4.88, 21.33, 2.70, 4.95, 21.38, 3.76, C_BRONZE, 5);
+  op.box(4.86, 20.50, 3.76, 4.96, 21.38, 4.78, C_WALL, 1); // header above T6 back EI60 door
   // L-Kitchen + veined marble backsplash + upper cabinets + under-LED + hood + fridge (wide open entry Z=2.70..4.76)
   op.box(5.00, 18.3, 0.24, 7.62, 19.16, 0.86, C_BED, 11);
   op.box(5.00, 18.3, 0.86, 5.62, 19.16, 2.65, C_BED, 11);
@@ -1776,9 +1803,15 @@
   addLight(13.6, 21.32, 2.5, 6.8, 18.3, 21.5, true);
 
   // TUM: Altar room + Laundry tower + Rooftop tea lounge with festoon lights + Solar PV
+  op.box(4.86, 21.5, 0.22, 4.96, 23.85, 3.70, C_WALL, 1); // solid wall sealing altar from elevator!
+  op.box(4.86, 23.62, 3.70, 4.96, 23.85, 4.78, C_WALL, 1); // header above Tum back EI60 door
   op.box(7.34, 21.5, 0.22, 7.46, 23.85, 1.75, C_WALL, 1);
   op.box(7.34, 21.5, 3.25, 7.46, 23.85, 4.78, C_WALL, 1);
-  op.box(4.92, 21.5, 1.35, 4.98, 23.8, 3.65, C_WALNUT, 15);
+  gls.glassX(7.40, 21.5, 1.75, 23.62, 2.48, C_GLASS_C); // fixed glass panel beside terrace door
+  op.box(7.37, 21.5, 1.75, 7.43, 23.62, 1.79, C_BRONZE, 5);
+  op.box(7.37, 21.5, 2.46, 7.43, 23.62, 2.50, C_BRONZE, 5);
+  op.box(7.34, 23.62, 1.75, 7.46, 23.85, 3.25, C_WALL, 1); // header above altar terrace opening
+  op.box(4.96, 21.5, 1.35, 4.995, 23.8, 3.65, C_WALNUT, 15);
   op.cylX(23.18, 2.50, 4.98, 5.02, 0.36, C_LED, 10, 20); // lotus halo (vertical X-facing disc)
   op.box(5.06, 21.5, 1.72, 5.72, 22.77, 3.28, C_WALNUT, 4); // altar facing NE (+X)
   op.cyl(5.38, 2.50, 22.77, 22.98, 0.11, C_BRASS, 17, 12);
@@ -1841,8 +1874,108 @@
   const doorLeft = makeDoorLeaf(0.64, 1.04);
   const doorRight = makeDoorLeaf(1.04, 1.44);
 
-  // ==================== DYNAMIC: SLIDING DOORS, FIRE DOORS, CURTAINS & SW LOUVERS ====================
-  let dynOpBuf = null, dynGlsBuf = null, fireDoorOpen = false;
+  // ==================== DYNAMIC: SLIDING DOORS, UNIFIED INTERACTABLE DOORS, CURTAINS & SW LOUVERS ====================
+  let dynOpBuf = null, dynGlsBuf = null;
+  const DOORS = [
+    // --- Evacuation / Fire EI60 Doors (every floor X=4.91 back door to evacuation lobby/stair + T1 exterior exit!) ---
+    { id:'t1_rear_fire', fi:0, axis:'X', pos:0.10, a:1.87, b:2.82, h:2.24, style:'fire',         hinge:'min', swing:-1, open:false, exitX:0.22, label:'cửa thoát hiểm ra ngõ cứu hỏa (EI60)' },
+    { id:'t1_shop_fire', fi:0, axis:'X', pos:4.91, a:2.74, b:3.52, h:2.20, style:'fire',         hinge:'max', swing:-1, open:false, label:'cửa thoát hiểm Shop T1 (EI60)' },
+    { id:'t1_corr_fire', fi:0, axis:'X', pos:4.91, a:3.72, b:4.72, h:2.20, style:'ei60-glass',   hinge:'max', swing:-1, open:false, label:'cửa sảnh thang / thoát hiểm T1' },
+    { id:'lung_lobby',   fi:1, axis:'X', pos:4.91, a:3.74, b:4.74, h:2.12, style:'ei60-glass',   hinge:'max', swing:-1, open:false, label:'cửa thoát hiểm Lửng → cầu thang' },
+    { id:'t2_lobby',     fi:2, axis:'X', pos:4.91, a:3.66, b:4.74, h:2.20, style:'ei60-glass',   hinge:'max', swing:-1, open:false, label:'cửa thoát hiểm T2 → cầu thang' },
+    { id:'t3_lobby',     fi:3, axis:'X', pos:4.91, a:3.80, b:4.74, h:2.20, style:'ei60-frosted', hinge:'max', swing:-1, open:false, label:'cửa thoát hiểm T3 → cầu thang' },
+    { id:'t4_lobby',     fi:4, axis:'X', pos:4.91, a:3.54, b:4.52, h:2.20, style:'ei60-frosted', hinge:'min', swing:-1, open:false, label:'cửa thoát hiểm T4 → cầu thang' },
+    { id:'t5_lobby',     fi:5, axis:'X', pos:4.91, a:3.80, b:4.74, h:2.20, style:'ei60-frosted', hinge:'max', swing:-1, open:false, label:'cửa thoát hiểm T5 → cầu thang' },
+    { id:'t6_lobby',     fi:6, axis:'X', pos:4.91, a:3.78, b:4.74, h:2.20, style:'ei60-glass',   hinge:'max', swing:-1, open:false, label:'cửa thoát hiểm T6 → cầu thang' },
+    { id:'tum_lobby',    fi:7, axis:'X', pos:4.91, a:3.72, b:4.72, h:2.12, style:'ei60-glass',   hinge:'max', swing:-1, open:false, label:'cửa thoát hiểm Tum → cầu thang' },
+    // --- Family Storey Interior Privacy Doors ---
+    { id:'t3_mom',       fi:3, axis:'Z', pos:3.78, a:5.55, b:6.50, h:2.20, style:'wood',         hinge:'min', swing:-1, open:false, label:'cửa phòng ngủ Mẹ (T3)' },
+    { id:'t3_mombath',   fi:3, axis:'X', pos:8.72, a:2.22, b:3.08, h:2.20, style:'frosted',      hinge:'min', swing:-1, open:false, label:'cửa phòng tắm Mẹ (T3)' },
+    { id:'t3_study',     fi:3, axis:'X', pos:11.52,a:3.80, b:4.74, h:2.20, style:'glass',        hinge:'max', swing:1,  open:false, label:'cửa phòng Làm việc (T3)' },
+    { id:'t4_bath',      fi:4, axis:'X', pos:8.72, a:2.15, b:2.95, h:2.20, style:'frosted',      hinge:'min', swing:1,  open:false, label:'cửa phòng tắm Master (T4)' },
+    { id:'t4_master',    fi:4, axis:'X', pos:11.52,a:3.20, b:4.16, h:2.20, style:'frosted',      hinge:'max', swing:1,  open:false, label:'cửa phòng ngủ Master (T4)' },
+    { id:'t5_c2',        fi:5, axis:'Z', pos:3.78, a:5.55, b:6.50, h:2.20, style:'wood',         hinge:'min', swing:-1, open:false, label:'cửa phòng ngủ Con 2 (T5)' },
+    { id:'t5_wc2',       fi:5, axis:'X', pos:8.72, a:2.25, b:3.00, h:2.20, style:'frosted',      hinge:'max', swing:-1, open:false, label:'cửa WC2 (T5)' },
+    { id:'t5_c1',        fi:5, axis:'X', pos:11.52,a:3.80, b:4.74, h:2.20, style:'wood',         hinge:'max', swing:1,  open:false, label:'cửa phòng ngủ Con 1 (T5)' },
+    { id:'t5_wc1',       fi:5, axis:'Z', pos:2.12, a:12.48,b:13.27,h:2.20, style:'frosted',      hinge:'max', swing:1,  open:false, label:'cửa WC1 (T5)' },
+    { id:'tum_terrace',  fi:7, axis:'X', pos:7.40, a:2.50, b:3.25, h:2.12, style:'glass',        hinge:'max', swing:1,  open:false, label:'cửa ra sân thượng (Tum)' },
+  ];
+  // --- Core Rear WC / Storage Doors (every floor T1..Tum) ---
+  LEVELS.forEach((lv, i) => {
+    const isWC = ['T1','LUNG','T2','T3','T6'].includes(lv.id);
+    DOORS.push({ id:`core_wc_${i}`, fi:i, axis:'Z', pos:1.865, a:1.05, b:1.82, h:2.08, style:'wood', hinge:'min', swing:-1, open:false, label:`cửa ${isWC ? 'WC sau' : 'kho sau'} (${lv.short})` });
+  });
+
+  function drawDoorLeafBox(o, g, x0, z0, x1, z1, y0, y1, style, alongZ, isFireBarPosX) {
+    const isSolid = (style === 'fire' || style === 'wood');
+    if (isSolid) {
+      o.box(x0, y0 + 0.01, z0, x1, y1 - 0.03, z1, style === 'fire' ? C_FIRE : C_WALNUT, style === 'fire' ? 5 : 4);
+    } else {
+      const f = 0.065;
+      const gCol = (style === 'frosted' || style === 'ei60-frosted') ? C_GLASS_F : C_GLASS_C;
+      o.box(x0, y0 + 0.01, z0, x1, y0 + 0.14, z1, C_BRONZE, 5); // kickplate
+      o.box(x0, y1 - 0.10, z0, x1, y1 - 0.03, z1, C_BRONZE, 5); // top rail
+      o.box(x0, y0 + 1.00, z0, x1, y0 + 1.06, z1, C_BRONZE, 5); // mid rail
+      if (alongZ) {
+        const xm = (x0 + x1) * 0.5;
+        o.box(x0, y0 + 0.14, z0, x1, y1 - 0.10, z0 + f, C_BRONZE, 5);
+        o.box(x0, y0 + 0.14, z1 - f, x1, y1 - 0.10, z1, C_BRONZE, 5);
+        g.glassX(xm, y0 + 0.14, z0 + f, y1 - 0.10, z1 - f, gCol);
+      } else {
+        const zm = (z0 + z1) * 0.5;
+        o.box(x0, y0 + 0.14, z0, x0 + f, y1 - 0.10, z1, C_BRONZE, 5);
+        o.box(x1 - f, y0 + 0.14, z0, x1, y1 - 0.10, z1, C_BRONZE, 5);
+        g.glassZ(zm, x0 + f, y0 + 0.14, x1 - f, y1 - 0.10, gCol);
+      }
+    }
+    // Hardware: panic push-bar on fire/EI60 doors, brass lever handles on interior doors
+    const isFire = (style === 'fire' || style === 'ei60-glass' || style === 'ei60-frosted');
+    if (isFire && alongZ && isFireBarPosX) {
+      o.box(x1, y0 + 0.99, z0 + 0.10, x1 + 0.05, y0 + 1.06, z1 - 0.10, C_STEEL, 5);
+    } else if (alongZ) {
+      const hz = (z0 + z1) * 0.5;
+      o.box(x0 - 0.03, y0 + 0.96, hz - 0.07, x1 + 0.03, y0 + 1.01, hz + 0.07, C_BRASS, 17);
+    } else {
+      const hx = (x0 + x1) * 0.5;
+      o.box(hx - 0.07, y0 + 0.96, z0 - 0.03, hx + 0.07, y0 + 1.01, z1 + 0.03, C_BRASS, 17);
+    }
+  }
+  function drawDoor(o, g, d) {
+    const y0 = LEVELS[d.fi].y, y1 = y0 + d.h, w = d.b - d.a;
+    const isFire = (d.style === 'fire' || d.style === 'ei60-glass' || d.style === 'ei60-frosted');
+    if (d.axis === 'X') {
+      // Static bronze frame
+      o.box(d.pos-0.045, y0, d.a-0.025, d.pos+0.045, y1, d.a+0.025, C_BRONZE, 5);
+      o.box(d.pos-0.045, y0, d.b-0.025, d.pos+0.045, y1, d.b+0.025, C_BRONZE, 5);
+      o.box(d.pos-0.045, y1-0.035, d.a-0.025, d.pos+0.045, y1+0.02, d.b+0.025, C_BRONZE, 5);
+      // Glowing green EXIT sign above every evacuation/fire door on the room (+X) side
+      if (isFire) {
+        const ex = d.exitX !== undefined ? d.exitX : d.pos + 0.05;
+        const zm = (d.a + d.b) * 0.5;
+        o.box(ex, y1 + 0.05, zm - 0.21, ex + 0.04, y1 + 0.20, zm + 0.21, C_EXIT, 10);
+      }
+      if (!d.open) {
+        drawDoorLeafBox(o, g, d.pos-0.026, d.a+0.025, d.pos+0.026, d.b-0.025, y0, y1, d.style, true, true);
+      } else {
+        const hz = d.hinge === 'min' ? d.a + 0.025 : d.b - 0.025;
+        const lx0 = Math.min(d.pos, d.pos + d.swing * (w - 0.05));
+        const lx1 = Math.max(d.pos, d.pos + d.swing * (w - 0.05));
+        drawDoorLeafBox(o, g, lx0, hz-0.024, lx1, hz+0.024, y0, y1, d.style, false, false);
+      }
+    } else {
+      o.box(d.a-0.025, y0, d.pos-0.045, d.a+0.025, y1, d.pos+0.045, C_BRONZE, 5);
+      o.box(d.b-0.025, y0, d.pos-0.045, d.b+0.025, y1, d.pos+0.045, C_BRONZE, 5);
+      o.box(d.a-0.025, y1-0.035, d.pos-0.045, d.b+0.025, y1+0.02, d.pos+0.045, C_BRONZE, 5);
+      if (!d.open) {
+        drawDoorLeafBox(o, g, d.a+0.025, d.pos-0.026, d.b-0.025, d.pos+0.026, y0, y1, d.style, false, false);
+      } else {
+        const hx = d.hinge === 'min' ? d.a + 0.025 : d.b - 0.025;
+        const lz0 = Math.min(d.pos, d.pos + d.swing * (w - 0.05));
+        const lz1 = Math.max(d.pos, d.pos + d.swing * (w - 0.05));
+        drawDoorLeafBox(o, g, hx-0.024, lz0, hx+0.024, lz1, y0, y1, d.style, true, false);
+      }
+    }
+  }
   function addCurtainPairX(o, g, xDrape, xSheer, y0, y1, z0, z1, amt, col) {
     const half = (z1 - z0) * 0.5;
     const sheerT = clamp(amt / 0.5, 0, 1);
@@ -1880,17 +2013,8 @@
       g.glassX(15.93, 0, 0.26, 2.75, 4.74, C_GLASS);
       for (const lv of LEVELS.slice(2, 7)) g.glassX(15.93, lv.y+0.04, 1.36, lv.y+lv.h-0.19, 3.64, C_GLASS);
     }
-    // Interactive T1 rear EI60 fire exit door (X=0, Z=1.87..2.82) & T1 shop panic-bar EI60 door (X=4.92, Z=2.74..3.52)
-    if (!fireDoorOpen) {
-      o.box(0.02, 0, 1.87, 0.14, 2.24, 2.82, C_FIRE, 5);
-      o.box(0.14, 0.98, 2.02, 0.19, 1.05, 2.68, C_STEEL, 5); // panic push-bar inside
-      o.box(4.88, 0, 2.74, 4.96, 2.20, 3.52, [0.58,0.22,0.20], 5); // shop -> lobby EI60 door
-      o.box(4.96, 0.98, 2.88, 5.01, 1.04, 3.38, C_STEEL, 5); // panic push-bar on shop side
-    } else {
-      // Swung outward into fire alley (clear escape!)
-      o.box(-0.92, 0, 1.84, 0.04, 2.24, 1.94, C_FIRE, 5);
-      o.box(4.12, 0, 3.44, 4.92, 2.20, 3.52, [0.58,0.22,0.20], 5);
-    }
+    // Unified interactable fire/evacuation & interior doors across T1..Tum
+    for (const d of DOORS) drawDoor(o, g, d);
     // 2-layer curtains (rèm cửa) on NE facade T2..T6
     const curtCols = {
       T2: [0.85, 0.83, 0.79],
@@ -1903,9 +2027,10 @@
       const yt = lv.y + lv.h - 0.24;
       addCurtainPairX(o, g, 15.68, 15.79, lv.y, yt, 0.24, 4.76, curtAmt, curtCols[lv.id]);
     }
-    // Atrium interior privacy roller blinds (T3 Mom's room, T4 Master Bath, T5 Con 2)
+    // Atrium interior privacy roller blinds (T3 Mom's room, T4 Master Bath, T4 Master Bed, T5 Con 2)
     addRollerBlindX(o, 8.66, 9.04, 11.90, 0.24, 1.58, curtAmt, [0.88, 0.85, 0.80]);
     addRollerBlindX(o, 8.66, 12.14, 15.00, 0.24, 1.58, curtAmt, [0.86, 0.84, 0.80]);
+    addRollerBlindX(o, 11.58, 12.14, 15.00, 0.24, 1.58, curtAmt, [0.86, 0.84, 0.80]);
     addRollerBlindX(o, 8.66, 15.24, 18.10, 0.24, 1.58, curtAmt, [0.82, 0.86, 0.88]);
     if (lvAmt > 0.02) {
       const bladeH = 0.03 + 0.14 * lvAmt;
@@ -2106,12 +2231,15 @@
     }
 
     const lv = LEVELS[fi];
-    // Core walls (shared on all floors)
-    rects.push([0, 0, 0.24, fi === 0 ? 1.87 : 5.0]); // rear SW wall (T1 has interactive exit door 1.87..2.82)
-    if (fi === 0) {
-      rects.push([0, 2.82, 0.24, 5.0]);
-      if (!fireDoorOpen) rects.push([0, 1.87, 0.24, 2.82]); // closed red EI60 exit door
+    // Closed interactable doors on this floor (applied before fi===0 early return!)
+    for (const d of DOORS) {
+      if (d.fi !== fi || d.open) continue;
+      if (d.axis === 'X') rects.push([d.pos - 0.08, d.a, d.pos + 0.08, d.b]);
+      else rects.push([d.a, d.pos - 0.08, d.b, d.pos + 0.08]);
     }
+    // Core walls (shared on all floors)
+    rects.push([0, 0, 0.24, fi === 0 ? 1.87 : 5.0]); // rear SW wall (T1 exit door 1.87..2.82 via DOORS)
+    if (fi === 0) rects.push([0, 2.82, 0.24, 5.0]);
     rects.push([0.22, 1.80, 1.05, 1.92], [1.82, 1.80, 2.02, 1.92]); // core WC divider (door 1.05..1.82!)
     rects.push([1.98, 0.22, 2.10, 1.87]); // elev left
     rects.push([2.02, 0.20, 3.62, 0.34]); // elev right/top
@@ -2130,9 +2258,8 @@
     if (fi === 0) {
       // Allow walking around road & alley outside lot! Only block walls on lot perimeter
       rects.push([0, 0, 16.0, 0.24], [0, 4.76, 16.0, 5.0]);
-      // Shop/corridor divider (with interactive EI60 panic-bar door 2.74..3.52!)
-      rects.push([4.92, 3.56, 15.88, 3.72], [4.84, 0.22, 4.98, 2.74]);
-      if (!fireDoorOpen) rects.push([4.84, 2.74, 4.98, 3.56]);
+      // Shop/corridor divider (EI60 doors 2.74..3.52 & 3.72..4.72 handled by DOORS)
+      rects.push([4.92, 3.56, 15.88, 3.72], [4.84, 0.22, 4.98, 2.74], [4.84, 3.52, 4.98, 3.72]);
       if (!doorsOpen) rects.push([15.85, 0.22, 16.0, 4.78]);
       // Front T1 solid mullions at Z=0.22, 3.63, 4.78
       rects.push([15.85, 0, 16.02, 0.30], [15.85, 3.56, 16.02, 3.70], [15.85, 4.70, 16.02, 5.0]);
@@ -2158,7 +2285,8 @@
       if (!doorsOpen) rects.push([15.85, 1.36, 16.0, 3.64]);
     } else if (fi === 7) {
       rects.push([15.92, 0, 16.04, 5.0]); // Tum parapet
-      rects.push([7.32, 0.22, 7.48, 1.75], [7.32, 3.25, 7.48, 4.78]); // Altar room wall (door 1.75..3.25)
+      rects.push([4.84, 0.22, 4.98, 3.70]); // Altar lobby solid wall (door 3.72..4.72)
+      rects.push([7.32, 0.22, 7.48, 2.48], [7.32, 3.25, 7.48, 4.78]); // Altar terrace wall + fixed glass (door 2.50..3.25)
     }
 
     // Atrium shaft void & glass (T3..Tum)
@@ -2167,27 +2295,30 @@
     if (fi === 2) {
       rects.push([4.86, 0.22, 4.98, 3.62]); // VP glass partition (door 3.62..4.78)
     } else if (fi === 3) {
+      rects.push([4.84, 0.22, 4.98, 3.78]); // Solid wall sealing Mom's room from lobby
       rects.push([4.92, 3.70, 5.55, 3.86], [6.50, 3.70, 11.52, 3.86]); // Mom door 5.55..6.50
       rects.push([8.64, 1.62, 8.80, 2.22], [8.64, 3.08, 8.80, 3.78]); // Bath door 2.22..3.08
-      rects.push([11.44, 1.62, 11.60, 3.78]); // Study door 3.78..4.78
+      rects.push([11.44, 1.62, 11.60, 3.78]); // Study door 3.80..4.74 (sofa removed for clear entry!)
       rects.push([5.02, 0.68, 7.08, 2.36]); // Mom bed
       rects.push([14.26, 0.34, 15.18, 2.48]); // Engineer desk (leaves Z=2.48..3.64 open to balcony!)
       rects.push([14.10, 3.96, 15.64, 4.72]); // Secondary anti-glare desk
       rects.push([11.73, 0.26, 13.17, 0.88]); // Piano
       rects.push([11.56, 1.68, 12.04, 3.74]); // Bookcase
-      rects.push([12.12, 3.94, 13.68, 4.72]); // Reading sofa
     } else if (fi === 4) {
+      rects.push([4.84, 0.22, 4.98, 3.52], [4.84, 4.54, 4.98, 4.78]); // Solid wall sealing Master Bath from lobby
       rects.push([4.92, 3.40, 8.72, 3.56]); // Bath wall
       rects.push([8.64, 1.62, 8.80, 2.15], [8.64, 2.95, 8.80, 3.48]); // Bath door 2.15..2.95
-      rects.push([11.44, 1.62, 11.60, 2.25], [11.44, 4.18, 11.60, 4.78]); // Master opening
+      rects.push([11.44, 1.62, 11.60, 3.18], [11.44, 4.18, 11.60, 4.78]); // Master partition + frosted fixed panel (door 3.20..4.16)
       rects.push([12.50, 0.34, 14.60, 2.55]); // King bed
       rects.push([10.00, 1.94, 11.00, 2.78]); // WIC island
     } else if (fi === 5) {
+      rects.push([4.84, 0.22, 4.98, 3.78]); // Solid wall sealing Con 2 from lobby
       rects.push([4.92, 3.70, 5.55, 3.86], [6.50, 3.70, 11.52, 3.86]);
       rects.push([8.64, 1.62, 8.80, 2.25], [8.64, 3.00, 8.80, 3.78]);
       rects.push([10.44, 1.62, 10.60, 3.78], [11.44, 1.62, 11.60, 3.78]);
       rects.push([13.24, 0.22, 13.40, 2.12], [11.52, 2.04, 12.48, 2.20]);
     } else if (fi === 6) {
+      rects.push([4.84, 0.22, 4.98, 3.76]); // Solid kitchen wall + fixed clear acoustic glass (door 3.78..4.74)
       rects.push([4.96, 0.22, 8.62, 0.94], [4.96, 0.22, 5.66, 2.68]); // L-kitchen & fridge
       rects.push([6.30, 1.98, 8.30, 2.94]); // island
       rects.push([9.00, 2.60, 11.25, 3.64]); // dining table
@@ -2264,6 +2395,44 @@
     elev.playerInside = (player.x >= 2.12 && player.x <= 3.50 && player.z >= 0.34 && player.z <= 1.74 && Math.abs(player.floorY - elev.y) < 0.45);
   }
 
+  function findInteractable() {
+    if (mode !== 'fp' || flyMode || player.stairIdx >= 0 || elev.playerInside) return null;
+    const fx = Math.sin(player.yaw), fz = -Math.cos(player.yaw);
+    let best = null, bestScore = 99;
+    // Elevator call button (strictly inside lobby X <= 4.80 so you can't press through the solid wall!)
+    if (player.x >= 3.55 && player.x <= 4.80 && player.z >= 0.20 && player.z <= 2.35) {
+      const dx = 3.62 - player.x, dz = 1.25 - player.z, dE = Math.hypot(dx, dz) || 0.001;
+      const dot = Math.max(0, (fx*dx + fz*dz) / dE);
+      best = { type: 'elev' }; bestScore = dE - 0.55 * dot;
+    }
+    // Nearest interactable door on current floor (biased toward where player is facing!)
+    for (const d of DOORS) {
+      if (d.fi !== player.floorIdx) continue;
+      const cx = d.axis === 'X' ? d.pos : (d.a + d.b) * 0.5;
+      const cz = d.axis === 'X' ? (d.a + d.b) * 0.5 : d.pos;
+      const dx = cx - player.x, dz = cz - player.z;
+      const dist = Math.hypot(dx, dz) || 0.001;
+      const along = d.axis === 'X' ? Math.abs(dz) : Math.abs(dx);
+      const perp  = d.axis === 'X' ? Math.abs(dx) : Math.abs(dz);
+      const halfW = (d.b - d.a) * 0.5;
+      if (dist < 1.45 && along <= halfW + 0.55 && perp <= 1.25) {
+        const dot = Math.max(0, (fx*dx + fz*dz) / dist);
+        const score = dist - 0.55 * dot;
+        if (score < bestScore) { best = { type: 'door', door: d }; bestScore = score; }
+      }
+    }
+    return best;
+  }
+  function triggerInteract() {
+    const it = findInteractable();
+    if (!it) return;
+    if (it.type === 'elev') callElevator(player.floorIdx);
+    else if (it.type === 'door') {
+      it.door.open = !it.door.open;
+      document.getElementById('allDoorsOpen').checked = DOORS.every(d => d.open);
+      rebuildDynamic(); syncElevUI(); dirty = true;
+    }
+  }
   function syncElevUI() {
     const lv = LEVELS[elev.floorIdx];
     const arrow = elev.state === 'moving' ? (elev.targetIdx > elev.floorIdx ? '▲' : '▼') : '•';
@@ -2275,28 +2444,18 @@
       b.classList.toggle('target', i === elev.targetIdx && (elev.state === 'moving' || elev.state === 'closing'));
     });
 
-    const nearLobby = mode === 'fp' && !flyMode && player.stairIdx < 0 && !elev.playerInside &&
-      player.x >= 3.55 && player.x <= 5.25 && player.z >= 0.20 && player.z <= 2.35;
-    const nearRearExit = mode === 'fp' && !flyMode && player.floorIdx === 0 && player.stairIdx < 0 &&
-      player.x >= -1.2 && player.x <= 1.6 && player.z >= 1.70 && player.z <= 2.95;
-    const nearShopExit = mode === 'fp' && !flyMode && player.floorIdx === 0 && player.stairIdx < 0 &&
-      player.x >= 3.8 && player.x <= 6.2 && player.z >= 2.55 && player.z <= 3.70;
+    const it = findInteractable();
     const prompt = document.getElementById('interactPrompt');
-    if (nearLobby) {
+    if (it && it.type === 'elev') {
       const txt = (elev.floorIdx === player.floorIdx && elev.door > 0.5)
         ? 'Cửa đang mở — bước vào cabin'
         : `Gọi thang máy (đang ở ${lv.short})`;
       document.getElementById('interactText').textContent = txt;
-      prompt.dataset.act = 'elev';
       prompt.classList.remove('hidden');
-    } else if (nearRearExit || nearShopExit) {
-      document.getElementById('interactText').textContent = fireDoorOpen
-        ? 'Đóng cửa thoát hiểm EI60'
-        : 'Đẩy mở cửa thoát hiểm EI60';
-      prompt.dataset.act = 'fire';
+    } else if (it && it.type === 'door') {
+      document.getElementById('interactText').textContent = (it.door.open ? 'Đóng ' : 'Mở ') + it.door.label;
       prompt.classList.remove('hidden');
     } else {
-      prompt.dataset.act = '';
       prompt.classList.add('hidden');
     }
     document.getElementById('elevPanel').classList.toggle('hidden', !(mode === 'fp' && elev.playerInside && !flyMode));
@@ -2353,11 +2512,7 @@
     b.onclick = () => callElevator(idx);
     eGrid.appendChild(b);
   });
-  document.getElementById('interactPrompt').onclick = () => {
-    const act = document.getElementById('interactPrompt').dataset.act;
-    if (act === 'fire') { fireDoorOpen = !fireDoorOpen; rebuildDynamic(); syncElevUI(); dirty = true; }
-    else callElevator(player.floorIdx);
-  };
+  document.getElementById('interactPrompt').onclick = triggerInteract;
   document.getElementById('elevOpenBtn').onclick = () => { if (elev.state !== 'moving') { elev.state = 'opening'; elev.timer = 5.5; } };
   document.getElementById('elevCloseBtn').onclick = () => { if (elev.state === 'open' || elev.state === 'opening') elev.state = 'closing'; };
 
@@ -2456,13 +2611,7 @@
       }
       syncModeUI(); syncElevUI(); dirty = true;
     } else if (e.code === 'KeyE' && !e.repeat && !flyMode) {
-      const nearElev = player.x >= 3.55 && player.x <= 5.25 && player.z >= 0.20 && player.z <= 2.35 && player.stairIdx < 0;
-      const nearFire = player.floorIdx === 0 && player.stairIdx < 0 && (
-        (player.x >= -1.2 && player.x <= 1.6 && player.z >= 1.70 && player.z <= 2.95) ||
-        (player.x >= 3.8 && player.x <= 6.2 && player.z >= 2.55 && player.z <= 3.70)
-      );
-      if (nearElev) callElevator(player.floorIdx);
-      else if (nearFire) { fireDoorOpen = !fireDoorOpen; rebuildDynamic(); syncElevUI(); dirty = true; }
+      triggerInteract();
     } else if (e.code === 'KeyR' && !e.repeat) {
       const cur = parseFloat(document.getElementById('curtainSlide').value);
       const next = cur < 0.25 ? 0.5 : (cur < 0.85 ? 1.0 : 0.0);
@@ -2489,7 +2638,7 @@
     if (document.pointerLockElement !== canvas || mode !== 'fp') return;
     player.yaw += (e.movementX || 0) * 0.0022;
     player.pitch = clamp(player.pitch - (e.movementY || 0) * 0.0020, -1.35, 1.35);
-    dirty = true;
+    syncElevUI(); dirty = true;
   });
   canvas.addEventListener('pointerdown', e => {
     if (document.pointerLockElement === canvas || (mode === 'fp' && e.button === 2)) return;
@@ -2502,6 +2651,7 @@
     if (mode === 'fp') {
       player.yaw -= dx * 0.004;
       player.pitch = clamp(player.pitch + dy * 0.0036, -1.35, 1.35);
+      syncElevUI();
     } else if (drag.pan) {
       const s = orbit.dist * 0.0012;
       orbit.target[0] -= Math.cos(orbit.yaw)*dx*s;
@@ -2544,6 +2694,11 @@
   document.querySelectorAll('.fov-btn').forEach(b => b.onclick = () => { fpFov = parseFloat(b.dataset.fov); document.querySelectorAll('.fov-btn').forEach(x => x.classList.toggle('active', x===b)); dirty = true; });
   document.getElementById('showGrid').onchange = e => { showGrid = e.target.checked; dirty = true; };
   document.getElementById('doorsOpen').onchange = () => { rebuildDynamic(); dirty = true; };
+  document.getElementById('allDoorsOpen').onchange = e => {
+    const v = e.target.checked;
+    DOORS.forEach(d => d.open = v);
+    rebuildDynamic(); syncElevUI(); dirty = true;
+  };
   function setCurtain(v) {
     v = clamp(v, 0, 1);
     document.getElementById('curtainSlide').value = v;
@@ -2665,7 +2820,8 @@
       const sCtr = [inside ? 9 : 11, sCtrY, 2.5];
       const luvStr = document.getElementById('louverSlide').value;
       const curtStr = document.getElementById('curtainSlide').value;
-      const sKey = `${sunHour.toFixed(3)}|${season}|${inside}|${sCtrY}|${nbrState.left}${nbrState.right}${nbrState.opp}${nbrState.back}|${document.getElementById('doorsOpen').checked}|${fireDoorOpen}|${luvStr}|${curtStr}|${elev.floorIdx}`;
+      const doorKey = DOORS.map(d => d.open ? '1' : '0').join('');
+      const sKey = `${sunHour.toFixed(3)}|${season}|${inside}|${sCtrY}|${nbrState.left}${nbrState.right}${nbrState.opp}${nbrState.back}|${document.getElementById('doorsOpen').checked}|${doorKey}|${luvStr}|${curtStr}|${elev.floorIdx}`;
       let lightVP = cachedLightVP;
       if (sKey !== lastShadowKey || !lightVP) {
         lastShadowKey = sKey;
