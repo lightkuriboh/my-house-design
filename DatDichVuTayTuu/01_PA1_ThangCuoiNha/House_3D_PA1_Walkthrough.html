@@ -1213,10 +1213,12 @@
   if (ROOF_Y > syCur) op.box(0, syCur, 3.10, 0.22, ROOF_Y, 4.50, C_EXT, 1);
   op.box(-0.015, ROOF_Y - 0.14, 0, 0.24, ROOF_Y + 0.04, 5.00, C_EXT, 1); // clean rear parapet cap
 
-  // Glass elevator shaft (X=2.02..3.62, Z=0.22..1.87, Y=0..24.0)
+  // Elevator shaft (X=2.02..3.62, Z=0.22..1.87, Y=0..24.0):
+  // - Rear wall (X=1.91..2.015, bordering WC/Storage/Tech): SOLID 110mm waterproofed brick wall (100% privacy & moisture barrier!)
+  // - Corridor side (Z=1.85): laminated safety glass (open corridor daylight & panoramic cabin view)
   for (const [cx, cz] of [[2.06,0.26],[3.58,0.26],[2.06,1.83],[3.58,1.83]]) op.box(cx-0.045, 0, cz-0.045, cx+0.045, ROOF_Y, cz+0.045, C_BRONZE, 5);
+  op.box(1.91, 0, 0.22, 2.015, ROOF_Y, 1.87, C_WALL, 1); // solid 110mm shaft wall behind WC/Kho/Tech (preserves 1.60m clear shaft!)
   gls.glassZ(1.85, 2.04, 0, 3.60, ROOF_Y, C_GLASS_C);
-  gls.glassX(2.04, 0, 0.24, ROOF_Y, 1.85, C_GLASS_C);
   // Front shaft side jambs (leaving clear 0.80m doorway Z=0.64..1.44!)
   op.box(3.56, 0, 0.24, 3.64, ROOF_Y, 0.64, C_BRONZE, 5);
   op.box(3.56, 0, 1.44, 3.64, ROOF_Y, 1.85, C_BRONZE, 5);
@@ -1330,7 +1332,7 @@
     // Core rear WC / Storage room partition with real 0.77m doorway (X=1.05..1.82) + bronze frame
     const wcTop = lv.y + lv.h - 0.12;
     op.box(0.22, lv.y, 1.83, 1.05, wcTop, 1.90, C_WALL, 1);
-    op.box(1.82, lv.y, 1.83, 2.02, wcTop, 1.90, C_WALL, 1);
+    op.box(1.82, lv.y, 1.83, 1.91, wcTop, 1.90, C_WALL, 1);
     op.box(1.05, lv.y + 2.10, 1.83, 1.82, wcTop, 1.90, C_WALL, 1);
     op.box(1.03, lv.y, 1.82, 1.07, lv.y + 2.12, 1.91, C_BRONZE, 5);
     op.box(1.80, lv.y, 1.82, 1.84, lv.y + 2.12, 1.91, C_BRONZE, 5);
@@ -1343,7 +1345,7 @@
     } else {
       // T4 / T5 / Tum rear storage room (kho) with 3-tier walnut shelving & boxes
       for (const sy of [0.55, 1.15, 1.75]) {
-        op.box(0.28, lv.y + sy, 0.26, 1.92, lv.y + sy + 0.04, 0.72, C_WALNUT, 4);
+        op.box(0.28, lv.y + sy, 0.26, 1.88, lv.y + sy + 0.04, 0.72, C_WALNUT, 4);
         op.box(0.45, lv.y + sy + 0.04, 0.32, 0.92, lv.y + sy + 0.32, 0.66, C_STONE, 13);
         op.box(1.12, lv.y + sy + 0.04, 0.32, 1.62, lv.y + sy + 0.30, 0.66, C_LINEN, 13);
       }
@@ -2380,8 +2382,8 @@
     // Core walls (shared on all floors)
     rects.push([0, 0, 0.24, fi === 0 ? 1.87 : 5.0]); // rear SW wall (T1 exit door 1.87..2.82 via DOORS)
     if (fi === 0) rects.push([0, 2.82, 0.24, 5.0]);
-    rects.push([0.22, 1.80, 1.05, 1.92], [1.82, 1.80, 2.02, 1.92]); // core WC divider (door 1.05..1.82!)
-    rects.push([1.98, 0.22, 2.10, 1.87]); // elev left
+    rects.push([0.22, 1.80, 1.05, 1.92], [1.82, 1.80, 1.95, 1.92]); // core WC divider (door 1.05..1.82!)
+    rects.push([1.90, 0.22, 2.08, 1.87]); // solid 110mm wall between WC/Kho and elevator shaft
     rects.push([2.02, 0.20, 3.62, 0.34]); // elev right/top
     rects.push([2.02, 1.76, 3.62, 1.88]); // elev bottom glass
     // Elev front jambs & dynamic closed door
